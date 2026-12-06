@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { ensureThemeSync, theme as tuiTheme } from "@oh-my-pi/pi-tui/theme";
-
-ensureThemeSync();
+import { currentTheme } from "@oh-my-pi/pi-tui/theme/runtime";
+import { extensionTheme } from "@oh-my-pi/pi-coding-agent/ui/extensions/render-output";
 import type { ImageContent } from "@oh-my-pi/pi-ai";
 import type { StreamFn } from "@oh-my-pi/pi-agent-core";
 import {
@@ -395,12 +394,7 @@ export class DefaultPiAgentSession implements PiAgentSession {
   const ANSI_ESCAPE = /\x1b\[[0-9;]*m/g;
   const cleanStatusText = (text: string): string => text.replace(ANSI_ESCAPE, "").trim();
 
-  ensureThemeSync();
-  const theme = tuiTheme ?? {
-   fg: (_color: string, text: string) => text,
-   bg: (_color: string, text: string) => text,
-   status: { success: "✔", warning: "⚠", error: "✖", info: "ℹ", running: "●", enabled: "✔", disabled: "✖" },
-  };
+  const theme = extensionTheme(currentTheme());
 
   /* eslint-disable @typescript-eslint/require-await, @typescript-eslint/no-empty-function, @typescript-eslint/consistent-type-assertions */
   return {
@@ -451,7 +445,6 @@ export class DefaultPiAgentSession implements PiAgentSession {
    setHeader: (): void => { },
    setTitle: (): void => { },
    custom: async () => undefined as never,
-   setEditorComponent: (): void => { },
    setEditorText: (): void => { },
    pasteToEditor: (): void => { },
    getEditorText: (): string => "",
@@ -462,6 +455,9 @@ export class DefaultPiAgentSession implements PiAgentSession {
    setTheme: async () => ({ success: false }),
    getToolsExpanded: () => false,
    setToolsExpanded: (): void => { },
+   rerenderMessage: (_timestamp: number): void => { },
+   refreshTranscript: (_ids: readonly string[]): void => { },
+   getLinkClicksAvailable: (): boolean => false,
   };
   /* eslint-enable @typescript-eslint/require-await, @typescript-eslint/no-empty-function, @typescript-eslint/consistent-type-assertions */
  }
@@ -520,7 +516,7 @@ export class DefaultPiAgentSession implements PiAgentSession {
    runner.initialize(
     {
      sendMessage: (msg, opts) => { void this.ompSession.sendCustomMessage(msg, opts); },
-     sendUserMessage: (c, opts) => { void this.ompSession.sendUserMessage(c, opts); },
+     sendUserMessage: async (c, opts) => { await this.ompSession.sendUserMessage(c, opts); },
      appendEntry: (t, d) => { this.ompSession.sessionManager.appendCustomEntry(t, d); },
      setLabel: (targetId, label) => { this.ompSession.sessionManager.appendLabelChange(targetId, label); },
      getActiveTools: () => this.ompSession.getEnabledToolNames(),
@@ -542,6 +538,8 @@ export class DefaultPiAgentSession implements PiAgentSession {
      getContextUsage: () => this.ompSession.getContextUsage(),
      getSystemPrompt: () => this.ompSession.systemPrompt,
      compact: async (opts) => { await this.ompSession.compact(typeof opts === "string" ? opts : undefined); },
+     getSkills: () => this.ompSession.skills,
+     setSkillHidden: (name, hidden) => this.ompSession.setSkillHidden(name, hidden),
     },
     {
      getContextUsage: () => this.ompSession.getContextUsage(),
