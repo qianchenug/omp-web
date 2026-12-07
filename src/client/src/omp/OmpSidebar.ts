@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
@@ -160,7 +161,7 @@ export class OmpSidebar extends LitElement {
   }
 
   private readonly primaryNav: NavItem[] = [
-    { id: "terminal", label: "Terminal" },
+    { id: "terminal", label: t("Terminal") },
     { id: "files", label: "Files" },
     { id: "projects", label: "Projects" },
     { id: "models", label: "Models" },
@@ -207,7 +208,7 @@ export class OmpSidebar extends LitElement {
   private readonly defaultSessions: SidebarSession[] = [
     {
       id: "sess-1",
-      title: "Refatorar sidebar e projetos",
+      title: t("Refatorar sidebar e projetos"),
       projectId: "proj-1",
     },
     { id: "sess-2", title: "Ajustar streaming de tokens", projectId: "proj-1" },
@@ -545,7 +546,7 @@ export class OmpSidebar extends LitElement {
                                             @click=${(e: Event) => this.handleArchiveSession(session.id, project.id, e)}
                                           >
                                             <span class="text-sm leading-none opacity-70">📦</span>
-                                            <span>Arquivar</span>
+                                            <span>${t("Arquivar")}</span>
                                           </button>
                                         </div>
                                       `

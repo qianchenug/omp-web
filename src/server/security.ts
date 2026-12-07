@@ -192,13 +192,60 @@ export function parseCookie(cookieHeader: string | undefined, name: string): str
 
 export interface RenderLoginOptions {
   setupRequired?: boolean;
+  /** Raw Accept-Language header; zh* → Chinese, pt* → Portuguese, else English. */
+  acceptLanguage?: string | undefined;
+}
+
+type LoginLang = "pt" | "en" | "zh";
+
+function resolveLoginLang(acceptLanguage?: string): LoginLang {
+  const langs = (acceptLanguage ?? "").toLowerCase().split(",").map((part) => part.split(";")[0]?.trim() ?? "");
+  for (const lang of langs) {
+    if (lang.startsWith("zh")) return "zh";
+    if (lang.startsWith("pt")) return "pt";
+    if (lang.startsWith("en")) return "en";
+  }
+  return "en";
 }
 
 export function renderLoginPage(options: RenderLoginOptions = {}): string {
   const isSetup = Boolean(options.setupRequired);
+  const lang = resolveLoginLang(options.acceptLanguage);
+  const L = {
+    badge: isSetup ? { pt: "Primeiro Acesso", en: "First Access", zh: "首次访问" }[lang] : { pt: "Segurança", en: "Security", zh: "安全" }[lang],
+    intro: isSetup
+      ? { pt: "Crie suas credenciais de administrador para proteger este painel.", en: "Create your administrator credentials to protect this dashboard.", zh: "创建管理员凭据以保护此面板。" }[lang]
+      : { pt: "Autenticação necessária para acessar esta instância.", en: "Authentication required to access this instance.", zh: "访问本实例需要进行身份验证。" }[lang],
+    username: { pt: "Nome de Usuário", en: "Username", zh: "用户名" }[lang],
+    password: { pt: "Senha", en: "Password", zh: "密码" }[lang],
+    phAdmin: { pt: "ex: admin", en: "e.g. admin", zh: "如 admin" }[lang],
+    phMin6: { pt: "Mínimo 6 caracteres", en: "Minimum 6 characters", zh: "至少 6 个字符" }[lang],
+    confirmPassword: { pt: "Confirme a Senha", en: "Confirm Password", zh: "确认密码" }[lang],
+    phRepeat: { pt: "Repita a senha", en: "Repeat the password", zh: "再次输入密码" }[lang],
+    createAdmin: { pt: "Criar Administrador e Entrar", en: "Create Administrator & Sign In", zh: "创建管理员并登录" }[lang],
+    phUser: { pt: "Seu usuário", en: "Your username", zh: "你的用户名" }[lang],
+    phPassword: { pt: "Sua senha", en: "Your password", zh: "你的密码" }[lang],
+    signIn: { pt: "Entrar", en: "Sign in", zh: "登录" }[lang],
+    orToken: { pt: "Ou entrar com Token de Acesso", en: "Or sign in with Access Token", zh: "或使用访问 Token 登录" }[lang],
+    accessToken: { pt: "Token de Acesso", en: "Access Token", zh: "访问 Token" }[lang],
+    phToken: { pt: "Insira o auth token", en: "Paste the auth token", zh: "粘贴 auth token" }[lang],
+    signInToken: { pt: "Entrar com Token", en: "Sign in with Token", zh: "使用 Token 登录" }[lang],
+    backToLogin: { pt: "Voltar para Usuário e Senha", en: "Back to Username & Password", zh: "返回用户名密码登录" }[lang],
+    htmlLang: lang === "zh" ? "zh-CN" : lang,
+  };
+  const MSG: Record<string, string> = {
+    mismatch: { pt: "As senhas digitadas não coincidem.", en: "The passwords entered do not match.", zh: "两次输入的密码不一致。" }[lang],
+    min6: { pt: "A senha deve ter pelo menos 6 caracteres.", en: "The password must have at least 6 characters.", zh: "密码至少需要 6 个字符。" }[lang],
+    createFailed: { pt: "Falha ao criar credenciais.", en: "Failed to create credentials.", zh: "创建凭据失败。" }[lang],
+    saveConn: { pt: "Erro de conexão ao salvar credenciais.", en: "Connection error while saving credentials.", zh: "保存凭据时连接出错。" }[lang],
+    invalidUser: { pt: "Usuário ou senha inválidos.", en: "Invalid username or password.", zh: "用户名或密码无效。" }[lang],
+    loginConn: { pt: "Erro de conexão ao realizar login.", en: "Connection error while signing in.", zh: "登录时连接出错。" }[lang],
+    invalidToken: { pt: "Token de acesso inválido.", en: "Invalid access token.", zh: "访问 Token 无效。" }[lang],
+    tokenConn: { pt: "Erro de conexão ao autenticar token.", en: "Connection error while authenticating token.", zh: "验证 Token 时连接出错。" }[lang],
+  };
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${L.htmlLang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -313,60 +360,58 @@ export function renderLoginPage(options: RenderLoginOptions = {}): string {
 </head>
 <body>
   <div class="card">
-    <div class="badge">${isSetup ? "Primeiro Acesso" : "Segurança"}</div>
+    <div class="badge">${L.badge}</div>
     <h1>OMP WEB</h1>
-    <p>${isSetup
-      ? "Crie suas credenciais de administrador para proteger este painel."
-      : "Autenticação necessária para acessar esta instância."
-    }</p>
+    <p>${L.intro}</p>
 
     <div id="errorBox" class="error-box"></div>
 
     ${isSetup
       ? `<form id="setupForm">
       <div class="form-group">
-        <label for="username">Nome de Usuário</label>
-        <input type="text" id="username" name="username" placeholder="ex: admin" autocomplete="username" autofocus required />
+        <label for="username">${L.username}</label>
+        <input type="text" id="username" name="username" placeholder="${L.phAdmin}" autocomplete="username" autofocus required />
       </div>
       <div class="form-group">
-        <label for="password">Senha</label>
-        <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required />
+        <label for="password">${L.password}</label>
+        <input type="password" id="password" name="password" placeholder="${L.phMin6}" autocomplete="new-password" required />
       </div>
       <div class="form-group">
-        <label for="confirmPassword">Confirme a Senha</label>
-        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita a senha" autocomplete="new-password" required />
+        <label for="confirmPassword">${L.confirmPassword}</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="${L.phRepeat}" autocomplete="new-password" required />
       </div>
 
-      <button type="submit" class="btn">Criar Administrador e Entrar</button>
+      <button type="submit" class="btn">${L.createAdmin}</button>
     </form>
     `
       : `<form id="loginForm">
       <div class="form-group">
-        <label for="username">Nome de Usuário</label>
-        <input type="text" id="username" name="username" placeholder="Seu usuário" autocomplete="username" autofocus required />
+        <label for="username">${L.username}</label>
+        <input type="text" id="username" name="username" placeholder="${L.phUser}" autocomplete="username" autofocus required />
       </div>
       <div class="form-group">
-        <label for="password">Senha</label>
-        <input type="password" id="password" name="password" placeholder="Sua senha" autocomplete="current-password" required />
+        <label for="password">${L.password}</label>
+        <input type="password" id="password" name="password" placeholder="${L.phPassword}" autocomplete="current-password" required />
       </div>
-      <button type="submit" class="btn">Entrar</button>
-      <a href="#" id="showTokenBtn" class="toggle-link">Ou entrar com Token de Acesso</a>
+      <button type="submit" class="btn">${L.signIn}</button>
+      <a href="#" id="showTokenBtn" class="toggle-link">${L.orToken}</a>
     </form>
 
     <form id="tokenForm" style="display: none;">
       <div class="form-group">
-        <label for="tokenInput">Token de Acesso</label>
-        <input type="password" id="tokenInput" name="token" placeholder="Insira o auth token" required />
+        <label for="tokenInput">${L.accessToken}</label>
+        <input type="password" id="tokenInput" name="token" placeholder="${L.phToken}" required />
       </div>
-      <button type="submit" class="btn">Entrar com Token</button>
-      <a href="#" id="showLoginBtn" class="toggle-link">Voltar para Usuário e Senha</a>
+      <button type="submit" class="btn">${L.signInToken}</button>
+      <a href="#" id="showLoginBtn" class="toggle-link">${L.backToLogin}</a>
     </form>
-    <div class="hint">Token salvo em <code>~/.omp-web/auth-token</code> ou <code>OMP_WEB_AUTH_TOKEN</code>.</div>`
+    <div class="hint">Token: <code>~/.omp-web/auth-token</code> / <code>OMP_WEB_AUTH_TOKEN</code>.</div>`
     }
   </div>
 
   <script>
     const errorBox = document.getElementById('errorBox');
+    const MSG = ${JSON.stringify(MSG)};
     function showError(msg) {
       errorBox.textContent = msg;
       errorBox.style.display = 'block';
@@ -391,11 +436,11 @@ export function renderLoginPage(options: RenderLoginOptions = {}): string {
       const token = "";
 
       if (password !== confirmPassword) {
-        showError('As senhas digitadas não coincidem.');
+        showError(MSG.mismatch);
         return;
       }
       if (password.length < 6) {
-        showError('A senha deve ter pelo menos 6 caracteres.');
+        showError(MSG.min6);
         return;
       }
 
@@ -409,10 +454,10 @@ export function renderLoginPage(options: RenderLoginOptions = {}): string {
         if (res.ok) {
           window.location.href = '/';
         } else {
-          showError(data.error || 'Falha ao criar credenciais.');
+          showError(data.error || MSG.createFailed);
         }
       } catch (err) {
-        showError('Erro de conexão ao salvar credenciais.');
+        showError(MSG.saveConn);
       }
     });`
       : `
@@ -452,10 +497,10 @@ export function renderLoginPage(options: RenderLoginOptions = {}): string {
         if (res.ok) {
           window.location.reload();
         } else {
-          showError(data.error || 'Usuário ou senha inválidos.');
+          showError(data.error || MSG.invalidUser);
         }
       } catch (err) {
-        showError('Erro de conexão ao realizar login.');
+        showError(MSG.loginConn);
       }
     });
 
@@ -474,10 +519,10 @@ export function renderLoginPage(options: RenderLoginOptions = {}): string {
         if (res.ok) {
           window.location.reload();
         } else {
-          showError(data.error || 'Token de acesso inválido.');
+          showError(data.error || MSG.invalidToken);
         }
       } catch (err) {
-        showError('Erro de conexão ao autenticar token.');
+        showError(MSG.tokenConn);
       }
     });`
     }
@@ -553,14 +598,14 @@ export function createSecurityMiddleware(options: SecurityMiddlewareOptions = {}
         const isBrowserNavigation = !path.startsWith("/api/") && c.req.header("upgrade") !== "websocket";
 
         if (setupRequired && isBrowserNavigation && !cookieToken) {
-          return c.html(renderLoginPage({ setupRequired: true }), 401);
+          return c.html(renderLoginPage({ setupRequired: true, acceptLanguage: c.req.header("accept-language") ?? undefined }), 401);
         }
 
         if (!isAuthedWithToken) {
           if (path.startsWith("/api/") || c.req.header("upgrade") === "websocket") {
             return c.json({ error: "Unauthorized: Invalid or missing auth token" }, 401);
           }
-          return c.html(renderLoginPage({ setupRequired }), 401);
+          return c.html(renderLoginPage({ setupRequired, acceptLanguage: c.req.header("accept-language") ?? undefined }), 401);
         }
 
         if (queryToken && isAuthedWithToken && !path.startsWith("/api/")) {

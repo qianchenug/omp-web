@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import "./OmpUpdateAnnouncementModal";
 import { isShellInput } from "../inputModes";
 import { MobileDrawerController } from "../appShell/mobileDrawerController";
@@ -71,7 +72,7 @@ function formatRelativeTime(timestamp?: number | string): string {
   const time = typeof timestamp === "string" ? new Date(timestamp).getTime() : timestamp;
   if (Number.isNaN(time)) return "";
   const diffSec = Math.floor((Date.now() - time) / 1000);
-  if (diffSec < 60) return "agora";
+  if (diffSec < 60) return t("agora");
   const diffMin = Math.floor(diffSec / 60);
   if (diffMin < 60) return `${diffMin}m atrás`;
   const diffHours = Math.floor(diffMin / 60);
@@ -546,7 +547,7 @@ export class OmpApp extends LitElement {
         {
           id: "msg-1",
           role: "user",
-          text: "Mostre os componentes de Markdown e Generative UI da nova interface.",
+          text: t("Mostre os componentes de Markdown e Generative UI da nova interface."),
           timestamp: "10:30",
         },
         {
@@ -882,7 +883,7 @@ export class OmpApp extends LitElement {
     const result: SidebarSession[] = [];
     const projects = this.realProjects.length > 0
       ? this.realProjects
-      : [{ id: this.selectedProjectId, name: "Projeto" }];
+      : [{ id: this.selectedProjectId, name: t("Projeto") }];
 
     const seenSessionIds = new Set<string>();
     for (const proj of projects) {
@@ -1448,31 +1449,31 @@ export class OmpApp extends LitElement {
 
     if (earlyLower === "help") {
       const helpText = [
-        '<card title="Comandos Rápidos do OMP" badge="Help" color="blue">',
+        t('<card title="Comandos Rápidos do OMP" badge="Help" color="blue">'),
         '',
-        '### Comandos de Sessão',
-        '- `/clear` — Limpa a conversa visível do chat',
-        '- `/new` — Inicia uma nova sessão limpa',
-        '- `/compact` — Resume o contexto da sessão para economizar tokens',
-        '- `/session` — Exibe estatísticas de tokens, custo e mensagens',
-        '- `/name <nome>` — Renomeia a sessão atual',
-        '- `/fork` — Cria uma bifurcação a partir de uma mensagem anterior',
-        '- `/clone` — Duplica a sessão na posição atual',
-        '- `/exit` ou `/quit` — Arquiva a sessão atual',
+        t('### Comandos de Sessão'),
+        t('- `/clear` — Limpa a conversa visível do chat'),
+        t('- `/new` — Inicia uma nova sessão limpa'),
+        t('- `/compact` — Resume o contexto da sessão para economizar tokens'),
+        t('- `/session` — Exibe estatísticas de tokens, custo e mensagens'),
+        t('- `/name <nome>` — Renomeia a sessão atual'),
+        t('- `/fork` — Cria uma bifurcação a partir de uma mensagem anterior'),
+        t('- `/clone` — Duplica a sessão na posição atual'),
+        t('- `/exit` ou `/quit` — Arquiva a sessão atual'),
         '',
-        '### Planejamento & Raciocínio',
+        t('### Planejamento & Raciocínio'),
         '- `/plan` — Alterna o modo de planejamento (o agente planeja antes de executar)',
         '- `/plan-review` — Abre o painel lateral com o plano proposto',
-        '- `/btw <pergunta>` — Pergunta lateral efêmera usando o contexto atual',
-        '- `/model` — Abre o seletor de modelos de raciocínio',
-        '- `/advisor` — Alterna o consultor autônomo',
+        t('- `/btw <pergunta>` — Pergunta lateral efêmera usando o contexto atual'),
+        t('- `/model` — Abre o seletor de modelos de raciocínio'),
+        t('- `/advisor` — Alterna o consultor autônomo'),
         '',
-        '### Sistema & Terminal',
-        '- `!<comando>` — Execução direta de shell no workspace (ex: `!git status`, `!ls`)',
-        '- `@<arquivo>` — Menção e referência a arquivo do workspace',
-        '- `/settings` — Abre as configurações do sistema',
+        t('### Sistema & Terminal'),
+        t('- `!<comando>` — Execução direta de shell no workspace (ex: `!git status`, `!ls`)'),
+        t('- `@<arquivo>` — Menção e referência a arquivo do workspace'),
+        t('- `/settings` — Abre as configurações do sistema'),
         '- `/theme` — Alterna tema claro/escuro',
-        '- `/reload` — Recarrega extensões, skills e templates de prompt',
+        t('- `/reload` — Recarrega extensões, skills e templates de prompt'),
         '- `/login` / `/logout` — Configura credenciais dos provedores de IA',
         '</card>',
       ].join("\n");
@@ -2003,7 +2004,7 @@ export class OmpApp extends LitElement {
       this.btwState = {
         status: "complete",
         question,
-        answer: "Selecione ou inicie uma sessão com o daemon para enviar perguntas laterais.",
+        answer: t("Selecione ou inicie uma sessão com o daemon para enviar perguntas laterais."),
         canBranch: false,
       };
       this.activeTab = "new-chat";
@@ -2143,7 +2144,7 @@ export class OmpApp extends LitElement {
   }
 
   private async handleProjectAdd() {
-    const path = window.prompt("Digite o caminho do diretório local do projeto (ex: ~/code/meu-projeto):");
+    const path = window.prompt(t("Digite o caminho do diretório local do projeto (ex: ~/code/meu-projeto):"));
     if (!path || !path.trim()) return;
     try {
       const created = await projectsApi.addProject(path.trim(), undefined, false, this.selectedMachine?.id || "local");
@@ -2177,16 +2178,13 @@ export class OmpApp extends LitElement {
   private generateResponse(prompt: string): string {
     return `Entendido! Analisei sua solicitação sobre **"${prompt}"** e preparei o plano de execução:
 
-<card title="Painel de Execução & Métricas" badge="Online" color="green" subtitle="OMP Web Harness v2.4 · Runtime Bun 1.3">
+<card title="${t("Painel de Execução & Métricas")}" badge="Online" color="green" subtitle="OMP Web Harness v2.4 · Runtime Bun 1.3">
 <kpi-grid>
   <kpi label="Status" value="OK" sub="sistema operacional" />
-  <kpi label="Latência" value="18ms" sub="streaming local" />
-  <kpi label="Memória" value="42.8 MB" sub="heap alocada" />
+  <kpi label="${t("Latência")}" value="18ms" sub="streaming local" />
+  <kpi label="${t("Memória")}" value="42.8 MB" sub="heap alocada" />
   <kpi label="Modo" value="Smart" sub="OKLCH + Squircles" />
-</kpi-grid>
-
-O pipeline de compilação e os testes unitários foram validados no ambiente.
-</card>
+</kpi-grid>${t("\n\nO pipeline de compilação e os testes unitários foram validados no ambiente.\n")}</card>
 
 ### Implementação dos Componentes
 
@@ -2199,20 +2197,18 @@ view.text = "Hello OMP Web Cockpit";
 document.body.appendChild(view);
 \`\`\`
 
-<callout type="info">
-Dica: você pode selecionar uma das opções abaixo para testar a injeção automática de prompt no composer.
-</callout>
+<callout type="info">${t("\nDica: você pode selecionar uma das opções abaixo para testar a injeção automática de prompt no composer.\n")}</callout>
 
-<checklist title="Tarefas Concluídas" interactive="false">
+<checklist title="${t("Tarefas Concluídas")}" interactive="false">
   <item label="Componente OmpMarkdown implementado em Light DOM" done="true" />
-  <item label="Tokens OKLCH e superfícies acrílicas integradas no omp-theme.css" done="true" />
+  <item label="${t("Tokens OKLCH e superfícies acrílicas integradas no omp-theme.css")}" done="true" />
   <item label="Listener de evento omp:set-prompt-text ativo no composer" done="true" />
 </checklist>
 
-<options title="Como deseja prosseguir?" subtitle="Clique em uma opção para preencher ou enviar pelo composer">
-  <option label="Opção 1: Executar suite de testes completa" description="Roda bun test em todos os módulos do cliente e servidor" />
-  <option label="Opção 2: Gerar novo card com métricas em tempo real" description="Simula métricas atualizadas de CPU, GPU e memória" />
-  <option label="Opção 3: Alternar entre modo claro e escuro" description="Verifica o contraste dos componentes em dark e light mode" />
+<options title="Como deseja prosseguir?" subtitle="${t("Clique em uma opção para preencher ou enviar pelo composer")}">
+  <option label="${t("Opção 1: Executar suite de testes completa")}" description="${t("Roda bun test em todos os módulos do cliente e servidor")}" />
+  <option label="${t("Opção 2: Gerar novo card com métricas em tempo real")}" description="${t("Simula métricas atualizadas de CPU, GPU e memória")}" />
+  <option label="${t("Opção 3: Alternar entre modo claro e escuro")}" description="Verifica o contraste dos componentes em dark e light mode" />
 </options>`;
   }
 

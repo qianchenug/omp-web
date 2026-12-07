@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { highlightCodeBlock } from "../formatting/syntaxHighlight";
@@ -564,7 +565,7 @@ export class OmpChatView extends LitElement {
               <div class="w-full flex items-center justify-between px-4 py-2 bg-blue-500/10 dark:bg-blue-400/10 border-b border-black/8 dark:border-white/8 shrink-0 text-xs">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="size-2 rounded-full ${this.artifact.status === "approved" ? "bg-emerald-500" : "bg-amber-500 animate-pulse"}"></span>
-                  <span class="font-bold text-foreground-900 truncate">Plano: ${this.artifact.title || "Plano de Execução"}</span>
+                  <span class="font-bold text-foreground-900 truncate">Plano: ${this.artifact.title || t("Plano de Execução")}</span>
                 </div>
                 <button
                   type="button"
@@ -660,7 +661,7 @@ export class OmpChatView extends LitElement {
                                             : html`
                                                 <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs text-foreground-800">
                                                   ${renderPaperclipIcon("size-3.5")}
-                                                  <span>${att.name || "Arquivo anexado"}</span>
+                                                  <span>${att.name || t("Arquivo anexado")}</span>
                                                 </div>
                                               `
                                         )}
@@ -730,7 +731,7 @@ export class OmpChatView extends LitElement {
                                           const isThinkOpen = this.expandedThinkingKeys.has(thinkKey) || isCurrent;
 
                                           if (part.type === "thinking") {
-                                            const firstLine = part.thinking.trim().split("\n")[0]?.replace(/^[\*#\s>-]+|[\*#\s]+$/g, "").trim() || "Raciocínio";
+                                            const firstLine = part.thinking.trim().split("\n")[0]?.replace(/^[\*#\s>-]+|[\*#\s]+$/g, "").trim() || t("Raciocínio");
                                             const stepSummary = firstLine.length > 55 ? `${firstLine.slice(0, 52)}…` : firstLine;
 
                                             return this.showThinking && part.thinking ? html`
@@ -748,7 +749,7 @@ export class OmpChatView extends LitElement {
                                                       <path d="M9 21h6"/>
                                                     </svg>
                                                   </span>
-                                                  <strong class="font-bold text-xs shrink-0" style="color: var(--omp-text-primary, #F8FAFC);">Raciocínio</strong>
+                                                  <strong class="font-bold text-xs shrink-0" style="color: var(--omp-text-primary, #F8FAFC);">${t("Raciocínio")}</strong>
                                                   <span class="font-normal text-xs truncate max-w-[240px] sm:max-w-md" style="color: var(--omp-text-primary, #F8FAFC); opacity: 0.85;">${stepSummary}</span>
                                                   <svg class="size-3.5 shrink-0 transition-transform duration-200 ${isThinkOpen ? "rotate-90" : ""}" style="color: var(--omp-text-primary, #F8FAFC); opacity: 0.6;" viewBox="0 0 20 20" fill="currentColor">
                                                     <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>

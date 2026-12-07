@@ -1,3 +1,4 @@
+import { t, uiLang, setUiLang, UI_LANGUAGES } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
@@ -139,13 +140,13 @@ export class OmpSettingsView extends LitElement {
     try {
       await navigator.clipboard.writeText(code);
       this.copiedCssCode = true;
-      this.showNotification("success", "Variáveis CSS (OKLCH) copiadas com sucesso!");
+      this.showNotification("success", t("Variáveis CSS (OKLCH) copiadas com sucesso!"));
       setTimeout(() => {
         this.copiedCssCode = false;
         this.requestUpdate();
       }, 2000);
     } catch {
-      this.showNotification("error", "Erro ao copiar para a área de transferência");
+      this.showNotification("error", t("Erro ao copiar para a área de transferência"));
     }
   }
 
@@ -286,7 +287,7 @@ export class OmpSettingsView extends LitElement {
     const nextVal = !this.chatPrefs[key];
     saveChatPreferenceOverrides({ [key]: nextVal });
     this.chatPrefs = { ...this.chatPrefs, [key]: nextVal };
-    this.showNotification("success", "Preferência do chat atualizada.");
+    this.showNotification("success", t("Preferência do chat atualizada."));
   }
 
   private setProgressStyle(style: "minimal" | "steps"): void {
@@ -416,7 +417,7 @@ export class OmpSettingsView extends LitElement {
     try {
       await piPackagesApi.update();
       await this.loadPackages();
-      this.showNotification("success", "Todos os pacotes Pi foram atualizados.");
+      this.showNotification("success", t("Todos os pacotes Pi foram atualizados."));
     } catch (err) {
       this.showNotification("error", `Erro ao atualizar pacotes: ${(err as Error).message}`);
     } finally {
@@ -440,7 +441,7 @@ export class OmpSettingsView extends LitElement {
         <span class="font-medium">${this.notification.message}</span>
         <button
           type="button"
-          aria-label="Fechar notificação"
+          aria-label="${t("Fechar notificação")}"
           class="size-5 rounded-lg flex items-center justify-center opacity-70 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer ml-1"
           @click=${() => {
         this.notification = undefined;
@@ -508,7 +509,7 @@ export class OmpSettingsView extends LitElement {
         class="omp-settings-nav"
         role="tablist"
         aria-orientation="horizontal"
-        aria-label="Seções de Configuração"
+        aria-label="${t("Seções de Configuração")}"
       >
         ${items.map(
       (item, idx) => html`
@@ -542,8 +543,8 @@ export class OmpSettingsView extends LitElement {
         >
           <div class="flex items-center justify-between">
             <div class="flex flex-col gap-0.5">
-              <h3 class="text-base font-bold text-foreground-900">Conta & Sessão</h3>
-              <p class="text-xs text-foreground-600">Gerenciamento da sua conta e autenticação no OMP Web</p>
+              <h3 class="text-base font-bold text-foreground-900">${t("Conta & Sessão")}</h3>
+              <p class="text-xs text-foreground-600">${t("Gerenciamento da sua conta e autenticação no OMP Web")}</p>
             </div>
             ${this.currentUser
               ? html`
@@ -551,18 +552,14 @@ export class OmpSettingsView extends LitElement {
                     type="button"
                     class="px-3 py-1.5 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition-colors cursor-pointer"
                     @click=${() => this.dispatchEvent(new CustomEvent("sign-out", { bubbles: true, composed: true }))}
-                  >
-                    Sair da conta
-                  </button>
+                  >${t("\n                    Sair da conta\n                  ")}</button>
                 `
               : html`
                   <button
                     type="button"
                     class="omp-btn-signin px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shadow-sm active:scale-98"
                     @click=${() => this.dispatchEvent(new CustomEvent("sign-in", { bubbles: true, composed: true }))}
-                  >
-                    Entrar
-                  </button>
+                  >${t("\n                    Entrar\n                  ")}</button>
                 `}
           </div>
 
@@ -575,9 +572,7 @@ export class OmpSettingsView extends LitElement {
                   <div class="flex flex-col min-w-0">
                     <span class="text-sm font-bold text-foreground-900 truncate">${this.currentUser}</span>
                     <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5">
-                      <span class="size-1.5 rounded-full bg-emerald-500"></span>
-                      Sessão ativa
-                    </span>
+                      <span class="size-1.5 rounded-full bg-emerald-500"></span>${t("\n                      Sessão ativa\n                    ")}</span>
                   </div>
                 `
               : html`
@@ -587,8 +582,8 @@ export class OmpSettingsView extends LitElement {
                     </svg>
                   </div>
                   <div class="flex flex-col">
-                    <span class="text-sm font-semibold text-foreground-700">Não conectado</span>
-                    <span class="text-xs text-foreground-400">Entre para gerenciar credenciais e configurações</span>
+                    <span class="text-sm font-semibold text-foreground-700">${t("Não conectado")}</span>
+                    <span class="text-xs text-foreground-400">${t("Entre para gerenciar credenciais e configurações")}</span>
                   </div>
                 `}
           </div>
@@ -601,11 +596,11 @@ export class OmpSettingsView extends LitElement {
         >
           <div class="flex items-center justify-between">
             <div class="flex flex-col gap-0.5">
-              <h3 class="text-base font-bold text-foreground-900">Versão da Interface</h3>
-              <p class="text-xs text-foreground-600">Escolha entre a nova interface moderna (Cockpit) e a interface clássica legada</p>
+              <h3 class="text-base font-bold text-foreground-900">${t("Versão da Interface")}</h3>
+              <p class="text-xs text-foreground-600">${t("Escolha entre a nova interface moderna (Cockpit) e a interface clássica legada")}</p>
             </div>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">
-              ${this.uiVersion === "classic" ? "Clássica" : "Nova UI (Padrão)"}
+              ${this.uiVersion === "classic" ? t("Clássica") : t("Nova UI (Padrão)")}
             </span>
           </div>
 
@@ -621,12 +616,10 @@ export class OmpSettingsView extends LitElement {
               @click=${() => this.handleSetUiVersion("new")}
             >
               <div class="flex items-center justify-between w-full">
-                <span class="text-sm font-bold text-foreground-900">Nova Interface (Cockpit)</span>
-                ${this.uiVersion !== "classic" ? html`<span class="text-emerald-500 font-bold">✓ Ativo</span>` : nothing}
+                <span class="text-sm font-bold text-foreground-900">${t("Nova Interface (Cockpit)")}</span>
+                ${this.uiVersion !== "classic" ? html`<span class="text-emerald-500 font-bold">${t("✓ Ativo")}</span>` : nothing}
               </div>
-              <p class="text-xs text-foreground-600 mt-1">
-                Visual moderno, abas nativas de Terminal, Arquivos e Uso, e Composer Hub integrado (/ e !).
-              </p>
+              <p class="text-xs text-foreground-600 mt-1">${t("\n                Visual moderno, abas nativas de Terminal, Arquivos e Uso, e Composer Hub integrado (/ e !).\n              ")}</p>
             </button>
 
             <!-- Option 2: UI Clássica -->
@@ -640,13 +633,42 @@ export class OmpSettingsView extends LitElement {
               @click=${() => this.handleSetUiVersion("classic")}
             >
               <div class="flex items-center justify-between w-full">
-                <span class="text-sm font-bold text-foreground-900">Interface Clássica</span>
-                ${this.uiVersion === "classic" ? html`<span class="text-emerald-500 font-bold">✓ Ativo</span>` : nothing}
+                <span class="text-sm font-bold text-foreground-900">${t("Interface Clássica")}</span>
+                ${this.uiVersion === "classic" ? html`<span class="text-emerald-500 font-bold">${t("✓ Ativo")}</span>` : nothing}
               </div>
-              <p class="text-xs text-foreground-600 mt-1">
-                Layout clássico anterior em 3 colunas com painéis laterais de Git, Tarefas e Terminal legado.
-              </p>
+              <p class="text-xs text-foreground-600 mt-1">${t("\n                Layout clássico anterior em 3 colunas com painéis laterais de Git, Tarefas e Terminal legado.\n              ")}</p>
             </button>
+          </div>
+        </section>
+
+        <!-- Card: Idioma / Language -->
+        <section
+          class="p-5 md:p-6 rounded-3xl omp-settings-card flex flex-col gap-4"
+          style="clip-path: var(--clip-path-squircle-28, none);"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-bold text-foreground-900">Idioma / Language / 语言</h3>
+              <p class="text-xs text-foreground-600">Choose the interface language (applies after reload) · 选择界面语言，保存后自动刷新生效。</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-black/5 dark:border-white/5">
+            ${UI_LANGUAGES.map((lang) => html`
+              <button
+                type="button"
+                class="flex flex-col text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                  uiLang() === lang.id
+                    ? "border-[var(--primary)] bg-[var(--primary)]/10 ring-1 ring-[var(--primary)]"
+                    : "border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5"
+                }"
+                @click=${() => setUiLang(lang.id)}
+              >
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-sm font-bold text-foreground-900">${lang.label}</span>
+                  ${uiLang() === lang.id ? html`<span class="text-emerald-500 font-bold">${t("✓ Ativo")}</span>` : nothing}
+                </div>
+              </button>
+            `)}
           </div>
         </section>
 
@@ -678,7 +700,7 @@ export class OmpSettingsView extends LitElement {
                 @click=${() => this.dispatchEvent(new CustomEvent("toggle-theme", { bubbles: true, composed: true }))}
               >
                 ${this.theme === "dark" ? renderSunIcon("size-4") : renderMoonIcon("size-4")}
-                <span>Modo ${this.theme === "dark" ? "Escuro (Dark)" : "Claro (Light)"}</span>
+                <span>Modo ${this.theme === "dark" ? t("Escuro (Dark)") : t("Claro (Light)")}</span>
               </button>
             </div>
           </div>
@@ -941,7 +963,7 @@ export class OmpSettingsView extends LitElement {
                 @click=${() => { this.showCodeModal = !this.showCodeModal; }}
               >
                 ${renderCopyIcon("size-3.5")}
-                <span>${this.showCodeModal ? "Ocultar Código CSS" : "Ver Código CSS (OKLCH)"}</span>
+                <span>${this.showCodeModal ? t("Ocultar Código CSS") : t("Ver Código CSS (OKLCH)")}</span>
               </button>
 
               <button
@@ -968,7 +990,7 @@ export class OmpSettingsView extends LitElement {
                       @click=${() => { void this.handleCopyCode(); }}
                     >
                       ${this.copiedCssCode ? renderCheckIcon("size-3") : renderCopyIcon("size-3")}
-                      <span>${this.copiedCssCode ? "Copiado!" : "Copiar"}</span>
+                      <span>${this.copiedCssCode ? t("Copiado!") : t("Copiar")}</span>
                     </button>
                   </div>
                   <pre class="p-3 rounded-xl bg-black/10 dark:bg-white/10 text-[11px] font-mono text-foreground-800 overflow-x-auto select-all leading-relaxed">${formatCssVarsText(
@@ -985,9 +1007,9 @@ export class OmpSettingsView extends LitElement {
                   <div class="p-3.5 rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 flex flex-col gap-1">
                     <div class="flex items-center gap-2 text-[var(--danger)] font-bold text-xs">
                       <span class="size-2 rounded-full bg-[var(--danger)]"></span>
-                      <h4>Falha no pagamento (Danger)</h4>
+                      <h4>${t("Falha no pagamento (Danger)")}</h4>
                     </div>
-                    <p class="text-[11px] text-foreground-700">Sua conta será suspensa em 48 horas se não houver regularização.</p>
+                    <p class="text-[11px] text-foreground-700">${t("Sua conta será suspensa em 48 horas se não houver regularização.")}</p>
                   </div>
 
                   <div class="p-3.5 rounded-xl border border-[var(--warning)]/30 bg-[var(--warning)]/10 flex flex-col gap-1">
@@ -995,23 +1017,23 @@ export class OmpSettingsView extends LitElement {
                       <span class="size-2 rounded-full bg-[var(--warning)]"></span>
                       <h4>Plano expirando em breve (Warning)</h4>
                     </div>
-                    <p class="text-[11px] text-foreground-700">Seu plano expira em 3 dias. Renove para não perder benefícios.</p>
+                    <p class="text-[11px] text-foreground-700">${t("Seu plano expira em 3 dias. Renove para não perder benefícios.")}</p>
                   </div>
 
                   <div class="p-3.5 rounded-xl border border-[var(--success)]/30 bg-[var(--success)]/10 flex flex-col gap-1">
                     <div class="flex items-center gap-2 text-[var(--success)] font-bold text-xs">
                       <span class="size-2 rounded-full bg-[var(--success)]"></span>
-                      <h4>Backup concluído (Success)</h4>
+                      <h4>${t("Backup concluído (Success)")}</h4>
                     </div>
-                    <p class="text-[11px] text-foreground-700">Todas as configurações e sessões foram salvas com sucesso!</p>
+                    <p class="text-[11px] text-foreground-700">${t("Todas as configurações e sessões foram salvas com sucesso!")}</p>
                   </div>
 
                   <div class="p-3.5 rounded-xl border border-[var(--info)]/30 bg-[var(--info)]/10 flex flex-col gap-1">
                     <div class="flex items-center gap-2 text-[var(--info)] font-bold text-xs">
                       <span class="size-2 rounded-full bg-[var(--info)]"></span>
-                      <h4>Novo recurso disponível (Info)</h4>
+                      <h4>${t("Novo recurso disponível (Info)")}</h4>
                     </div>
-                    <p class="text-[11px] text-foreground-700">Experimente os novos modelos de raciocínio profundo no chat.</p>
+                    <p class="text-[11px] text-foreground-700">${t("Experimente os novos modelos de raciocínio profundo no chat.")}</p>
                   </div>
                 </div>
               `
@@ -1025,7 +1047,7 @@ export class OmpSettingsView extends LitElement {
         >
           <div class="flex items-center justify-between flex-wrap gap-3">
             <div class="flex flex-col gap-0.5">
-              <h3 class="text-base font-bold text-foreground-900">Provedores de Inteligência Artificial</h3>
+              <h3 class="text-base font-bold text-foreground-900">${t("Provedores de Inteligência Artificial")}</h3>
               <p class="text-xs text-foreground-600">Configure chaves de API e assinaturas OAuth (Anthropic, OpenAI, Google, etc.)</p>
             </div>
             <div class="flex items-center gap-2">
@@ -1041,9 +1063,9 @@ export class OmpSettingsView extends LitElement {
                 type="button"
                 class="omp-settings-btn-subtle text-red-500 hover:text-red-600"
                 @click=${() => this.dispatchEvent(new CustomEvent("logout-auth", { bubbles: true, composed: true }))}
-                title="Desconectar provedor de IA"
+                title="${t("Desconectar provedor de IA")}"
               >
-                <span>Desconectar</span>
+                <span>${t("Desconectar")}</span>
               </button>
             </div>
           </div>
@@ -1082,7 +1104,7 @@ export class OmpSettingsView extends LitElement {
             <div class="flex items-center justify-between py-3">
               <div class="flex flex-col pr-4">
                 <span class="text-sm font-semibold text-foreground-800">Estilo de Progresso do Agente</span>
-                <span class="text-xs text-foreground-500">Alternar entre etapas verticais conectadas (Steps) ou pílulas compactas (Minimal)</span>
+                <span class="text-xs text-foreground-500">${t("Alternar entre etapas verticais conectadas (Steps) ou pílulas compactas (Minimal)")}</span>
               </div>
               <div class="inline-flex rounded-xl p-1 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 text-xs font-medium">
                 <button
@@ -1115,7 +1137,7 @@ export class OmpSettingsView extends LitElement {
             <div class="flex items-center justify-between py-3">
               <div class="flex flex-col pr-4">
                 <span class="text-sm font-semibold text-foreground-800">Categorizar Prompts e Skills</span>
-                <span class="text-xs text-foreground-500">Exibir avisos de sistema e skills em cards dedicados em vez de balões de usuário</span>
+                <span class="text-xs text-foreground-500">${t("Exibir avisos de sistema e skills em cards dedicados em vez de balões de usuário")}</span>
               </div>
               ${this.renderToggleSwitch(this.chatPrefs.categorizePrompts ?? true, () => { this.updateChatPref("categorizePrompts" as any); })}
             </div>
@@ -1152,7 +1174,7 @@ export class OmpSettingsView extends LitElement {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Host -->
               <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-bold text-foreground-700" for="gw-host">Endereço Host</label>
+                <label class="text-xs font-bold text-foreground-700" for="gw-host">${t("Endereço Host")}</label>
                 <input
                   id="gw-host"
                   type="text"
@@ -1193,7 +1215,7 @@ export class OmpSettingsView extends LitElement {
       }}
               >
                 <option value="list">Apenas hosts listados (Recomendado)</option>
-                <option value="all">Permitir todos os hosts (true)</option>
+                <option value="all">${t("Permitir todos os hosts (true)")}</option>
               </select>
 
               ${this.allowedHostsMode === "list"
@@ -1215,8 +1237,8 @@ export class OmpSettingsView extends LitElement {
             <!-- Private & VPN machines -->
             <div class="flex items-center justify-between py-2">
               <div class="flex flex-col pr-4">
-                <span class="text-sm font-semibold text-foreground-800">Permitir Máquinas Privadas & VPN</span>
-                <span class="text-xs text-foreground-500">Permite registrar máquinas remotas no Tailscale, WireGuard ou rede LAN</span>
+                <span class="text-sm font-semibold text-foreground-800">${t("Permitir Máquinas Privadas & VPN")}</span>
+                <span class="text-xs text-foreground-500">${t("Permite registrar máquinas remotas no Tailscale, WireGuard ou rede LAN")}</span>
               </div>
               ${this.renderToggleSwitch(this.allowPrivateMachines, () => {
           this.allowPrivateMachines = !this.allowPrivateMachines;
@@ -1247,13 +1269,13 @@ export class OmpSettingsView extends LitElement {
         ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
         : "bg-amber-500/20 text-amber-600 dark:text-amber-400"
       }">
-              ${this.configResponse?.config.authRequired ? "Protegido por senha" : "Livre / Sem senha"}
+              ${this.configResponse?.config.authRequired ? "Protegido por senha" : t("Livre / Sem senha")}
             </span>
           </div>
           ${this.configResponse?.config.authUsername
         ? html`
                 <div class="flex items-center justify-between text-xs text-foreground-700">
-                  <span>Usuário Configurado</span>
+                  <span>${t("Usuário Configurado")}</span>
                   <span class="font-mono">${this.configResponse.config.authUsername}</span>
                 </div>
               `
@@ -1273,7 +1295,7 @@ export class OmpSettingsView extends LitElement {
         >
           <div class="flex flex-col gap-0.5">
             <h3 class="text-base font-bold text-foreground-900">Autonomia & Subagentes</h3>
-            <p class="text-xs text-foreground-600">Controle a capacidade do agente de orquestrar novas sessões e filhos</p>
+            <p class="text-xs text-foreground-600">${t("Controle a capacidade do agente de orquestrar novas sessões e filhos")}</p>
           </div>
 
           <div class="flex flex-col omp-settings-divide">
@@ -1281,7 +1303,7 @@ export class OmpSettingsView extends LitElement {
             <div class="flex items-center justify-between py-3">
               <div class="flex flex-col pr-4">
                 <span class="text-sm font-semibold text-foreground-800">Spawn Sessions</span>
-                <span class="text-xs text-foreground-500">Permite que o LLM inicie sessões independentes via ferramenta <code>spawn_session</code></span>
+                <span class="text-xs text-foreground-500">${t("Permite que o LLM inicie sessões independentes via ferramenta ")}<code>spawn_session</code></span>
               </div>
               ${this.renderToggleSwitch(this.spawnSessions, () => {
       this.spawnSessions = !this.spawnSessions;
@@ -1291,8 +1313,8 @@ export class OmpSettingsView extends LitElement {
             <!-- Subsessions (Beta) -->
             <div class="flex items-center justify-between py-3">
               <div class="flex flex-col pr-4">
-                <span class="text-sm font-semibold text-foreground-800">Subsessões Rastreadas (Beta)</span>
-                <span class="text-xs text-foreground-500">Permite criar sessões filhas coordenadas via <code>spawn_subsession</code></span>
+                <span class="text-sm font-semibold text-foreground-800">${t("Subsessões Rastreadas (Beta)")}</span>
+                <span class="text-xs text-foreground-500">${t("Permite criar sessões filhas coordenadas via ")}<code>spawn_subsession</code></span>
               </div>
               ${this.renderToggleSwitch(this.subsessions, () => {
       this.subsessions = !this.subsessions;
@@ -1307,17 +1329,17 @@ export class OmpSettingsView extends LitElement {
           style="clip-path: var(--clip-path-squircle-28, none);"
         >
           <div class="flex flex-col gap-0.5">
-            <h3 class="text-base font-bold text-foreground-900">Uploads & Limites de Arquivo</h3>
-            <p class="text-xs text-foreground-600">Configuração de diretórios e tamanhos de anexos no workspace</p>
+            <h3 class="text-base font-bold text-foreground-900">${t("Uploads & Limites de Arquivo")}</h3>
+            <p class="text-xs text-foreground-600">${t("Configuração de diretórios e tamanhos de anexos no workspace")}</p>
           </div>
 
           <form class="flex flex-col gap-4 mt-2" @submit=${(e: Event) => void this.handleSaveSessiondConfig(e)}>
             <div class="flex flex-col gap-1.5">
-              <label class="text-xs font-bold text-foreground-700" for="up-folder">Pasta padrão de upload no workspace</label>
+              <label class="text-xs font-bold text-foreground-700" for="up-folder">${t("Pasta padrão de upload no workspace")}</label>
               <input
                 id="up-folder"
                 type="text"
-                placeholder="uploads (ou deixe vazio para raiz)"
+                placeholder="${t("uploads (ou deixe vazio para raiz)")}"
                 class="omp-settings-input font-mono"
                 .value=${this.uploadsDefaultFolder}
                 @input=${(e: Event) => {
@@ -1327,7 +1349,7 @@ export class OmpSettingsView extends LitElement {
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <label class="text-xs font-bold text-foreground-700" for="up-size">Tamanho Máximo por Arquivo (MB)</label>
+              <label class="text-xs font-bold text-foreground-700" for="up-size">${t("Tamanho Máximo por Arquivo (MB)")}</label>
               <input
                 id="up-size"
                 type="number"
@@ -1369,7 +1391,7 @@ export class OmpSettingsView extends LitElement {
           <div class="flex items-center justify-between">
             <div class="flex flex-col gap-0.5">
               <h3 class="text-base font-bold text-foreground-900">Plugins do OMP Web</h3>
-              <p class="text-xs text-foreground-600">Extensões ativas carregadas no gateway e sessões</p>
+              <p class="text-xs text-foreground-600">${t("Extensões ativas carregadas no gateway e sessões")}</p>
             </div>
             <button
               type="button"
@@ -1383,9 +1405,7 @@ export class OmpSettingsView extends LitElement {
 
           ${plugins.length === 0
         ? html`
-                <div class="py-8 text-center text-xs text-foreground-500">
-                  Nenhum plugin instalado ou registrado.
-                </div>
+                <div class="py-8 text-center text-xs text-foreground-500">${t("\n                  Nenhum plugin instalado ou registrado.\n                ")}</div>
               `
         : html`
                 <div class="flex flex-col omp-settings-divide">
@@ -1425,14 +1445,14 @@ export class OmpSettingsView extends LitElement {
           style="clip-path: var(--clip-path-squircle-28, none);"
         >
           <div class="flex flex-col gap-0.5">
-            <h3 class="text-base font-bold text-foreground-900">Instalar Pacote Pi</h3>
-            <p class="text-xs text-foreground-600">Adicione extensões, skills ou ferramentas do Oh My Pi</p>
+            <h3 class="text-base font-bold text-foreground-900">${t("Instalar Pacote Pi")}</h3>
+            <p class="text-xs text-foreground-600">${t("Adicione extensões, skills ou ferramentas do Oh My Pi")}</p>
           </div>
 
           <form class="flex items-center gap-2 mt-1" @submit=${(e: Event) => void this.handleInstallPackage(e)}>
             <input
               type="text"
-              placeholder="ex: @oh-my-pi/pi-catalog ou repositório git"
+              placeholder="${t("ex: @oh-my-pi/pi-catalog ou repositório git")}"
               class="omp-settings-input font-mono flex-1"
               .value=${this.newPackageSource}
               @input=${(e: Event) => {
@@ -1445,7 +1465,7 @@ export class OmpSettingsView extends LitElement {
               class="omp-settings-btn-primary shrink-0"
             >
               ${renderPlusIcon("size-3.5")}
-              <span>${this.installingPackage ? "Instalando…" : "Instalar"}</span>
+              <span>${this.installingPackage ? "Instalando…" : t("Instalar")}</span>
             </button>
           </form>
         </section>
@@ -1468,16 +1488,14 @@ export class OmpSettingsView extends LitElement {
                 @click=${() => void this.handleUpdatePackages()}
               >
                 ${renderRefreshIcon("size-3.5")}
-                <span>${this.updatingPackages ? "Atualizando…" : "Atualizar Todos"}</span>
+                <span>${this.updatingPackages ? "Atualizando…" : t("Atualizar Todos")}</span>
               </button>
             </div>
           </div>
 
           ${packages.length === 0
         ? html`
-                <div class="py-8 text-center text-xs text-foreground-500">
-                  Nenhum pacote Pi instalado.
-                </div>
+                <div class="py-8 text-center text-xs text-foreground-500">${t("\n                  Nenhum pacote Pi instalado.\n                ")}</div>
               `
         : html`
                 <div class="flex flex-col omp-settings-divide">
@@ -1499,8 +1517,8 @@ export class OmpSettingsView extends LitElement {
                         </div>
                         <button
                           type="button"
-                          title="Remover pacote"
-                          aria-label="Remover pacote"
+                          title="${t("Remover pacote")}"
+                          aria-label="${t("Remover pacote")}"
                           class="size-8 rounded-xl flex items-center justify-center text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0"
                           @click=${() => void this.handleRemovePackage(pkg)}
                         >
@@ -1518,13 +1536,13 @@ export class OmpSettingsView extends LitElement {
 
   private renderShortcutsSection() {
     const shortcuts = [
-      { key: "Enter", desc: "Enviar prompt ou mensagem ativa (no mobile gera quebra de linha)" },
-      { key: "Shift + Enter", desc: "Inserir nova linha no editor do composer" },
+      { key: "Enter", desc: t("Enviar prompt ou mensagem ativa (no mobile gera quebra de linha)") },
+      { key: "Shift + Enter", desc: t("Inserir nova linha no editor do composer") },
       { key: "Ctrl + B / Cmd + B", desc: "Alternar visibilidade da barra lateral (Sidebar)" },
-      { key: "Ctrl + K / Cmd + K", desc: "Alternar tema visual (Claro / Escuro)" },
-      { key: "/btw <pergunta>", desc: "Iniciar pergunta paralela no chat sem poluir o histórico" },
-      { key: "/clear", desc: "Limpar o histórico de mensagens da conversa local" },
-      { key: "Esc", desc: "Fechar modais, menus de contexto ou cancelar ações pendentes" },
+      { key: "Ctrl + K / Cmd + K", desc: t("Alternar tema visual (Claro / Escuro)") },
+      { key: "/btw <pergunta>", desc: t("Iniciar pergunta paralela no chat sem poluir o histórico") },
+      { key: "/clear", desc: t("Limpar o histórico de mensagens da conversa local") },
+      { key: "Esc", desc: t("Fechar modais, menus de contexto ou cancelar ações pendentes") },
     ];
 
     return html`
@@ -1566,12 +1584,8 @@ export class OmpSettingsView extends LitElement {
             <!-- Header title -->
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div class="flex flex-col gap-1">
-                <h1 class="text-2xl sm:text-3xl font-bold font-sans text-foreground-900 tracking-tight">
-                  Configurações
-                </h1>
-                <p class="text-xs sm:text-sm text-foreground-600">
-                  Gerencie opções do sistema, servidor gateway, plugins e preferências
-                </p>
+                <h1 class="text-2xl sm:text-3xl font-bold font-sans text-foreground-900 tracking-tight">${t("\n                  Configurações\n                ")}</h1>
+                <p class="text-xs sm:text-sm text-foreground-600">${t("\n                  Gerencie opções do sistema, servidor gateway, plugins e preferências\n                ")}</p>
               </div>
 
               <!-- Segmented Navigation Pills -->

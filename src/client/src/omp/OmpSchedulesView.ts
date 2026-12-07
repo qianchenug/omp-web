@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
@@ -19,24 +20,24 @@ const HUMANIZED_CRON_TABLE: Record<string, string> = {
   "* * * * * *": "a cada segundo",
   "0 * * * * *": "a cada minuto",
   "0 0 * * * *": "a cada hora",
-  "0 0 0 * * *": "diariamente à meia-noite",
-  "0 0 9 * * *": "diariamente às 09:00",
+  "0 0 0 * * *": t("diariamente à meia-noite"),
+  "0 0 9 * * *": t("diariamente às 09:00"),
   "0 0 12 * * *": "diariamente ao meio-dia",
-  "0 0 18 * * *": "diariamente às 18:00",
-  "0 0 0 * * 1": "toda segunda-feira à meia-noite",
-  "0 0 0 1 * *": "no primeiro dia de cada mês",
+  "0 0 18 * * *": t("diariamente às 18:00"),
+  "0 0 0 * * 1": t("toda segunda-feira à meia-noite"),
+  "0 0 0 1 * *": t("no primeiro dia de cada mês"),
   "* * * * *": "a cada minuto",
   "*/5 * * * *": "a cada 5 minutos",
   "*/15 * * * *": "a cada 15 minutos",
   "*/30 * * * *": "a cada 30 minutos",
   "0 * * * *": "a cada hora",
   "0 */2 * * *": "a cada 2 horas",
-  "0 0 * * *": "diariamente à meia-noite",
-  "0 9 * * *": "diariamente às 09:00",
+  "0 0 * * *": t("diariamente à meia-noite"),
+  "0 9 * * *": t("diariamente às 09:00"),
   "0 12 * * *": "diariamente ao meio-dia",
-  "0 18 * * *": "diariamente às 18:00",
-  "0 0 * * 1": "toda segunda-feira à meia-noite",
-  "0 0 1 * *": "no primeiro dia de cada mês",
+  "0 18 * * *": t("diariamente às 18:00"),
+  "0 0 * * 1": t("toda segunda-feira à meia-noite"),
+  "0 0 1 * *": t("no primeiro dia de cada mês"),
 };
 
 function humanizeSchedule(job: CronJob): string {
@@ -128,7 +129,7 @@ export class OmpSchedulesView extends LitElement {
       );
       await this.fetchJobs();
     } catch (err) {
-      console.error("Falha ao alternar tarefa:", err);
+      console.error(t("Falha ao alternar tarefa:"), err);
     } finally {
       this.actionInProgress = null;
     }
@@ -143,7 +144,7 @@ export class OmpSchedulesView extends LitElement {
       await schedulePromptsApi.runJob(job.id, cwd, this.machineId);
       await this.fetchJobs();
     } catch (err) {
-      console.error("Falha ao executar tarefa:", err);
+      console.error(t("Falha ao executar tarefa:"), err);
     } finally {
       this.actionInProgress = null;
     }
@@ -160,7 +161,7 @@ export class OmpSchedulesView extends LitElement {
       await schedulePromptsApi.deleteJob(job.id, cwd, this.machineId);
       await this.fetchJobs();
     } catch (err) {
-      console.error("Falha ao remover tarefa:", err);
+      console.error(t("Falha ao remover tarefa:"), err);
     } finally {
       this.actionInProgress = null;
     }
@@ -181,16 +182,16 @@ export class OmpSchedulesView extends LitElement {
     e.preventDefault();
     const cwd = this.workspace?.path;
     if (!cwd) {
-      this.formError = "Nenhum workspace selecionado";
+      this.formError = t("Nenhum workspace selecionado");
       return;
     }
 
     if (!this.formName.trim()) {
-      this.formError = "Nome é obrigatório";
+      this.formError = t("Nome é obrigatório");
       return;
     }
     if (!this.formSchedule.trim()) {
-      this.formError = "Agendamento é obrigatório";
+      this.formError = t("Agendamento é obrigatório");
       return;
     }
     if (!this.formContent.trim()) {
@@ -239,30 +240,22 @@ export class OmpSchedulesView extends LitElement {
       case "running":
         return html`
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-            <span class="size-1.5 rounded-full bg-sky-500 animate-ping"></span>
-            Executando
-          </span>
+            <span class="size-1.5 rounded-full bg-sky-500 animate-ping"></span>${t("\n            Executando\n          ")}</span>
         `;
       case "error":
         return html`
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-            <span class="size-1.5 rounded-full bg-rose-500"></span>
-            Erro
-          </span>
+            <span class="size-1.5 rounded-full bg-rose-500"></span>${t("\n            Erro\n          ")}</span>
         `;
       case "success":
         return html`
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <span class="size-1.5 rounded-full bg-emerald-500"></span>
-            Sucesso
-          </span>
+            <span class="size-1.5 rounded-full bg-emerald-500"></span>${t("\n            Sucesso\n          ")}</span>
         `;
       default:
         return html`
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <span class="size-1.5 rounded-full bg-emerald-500"></span>
-            Ativo
-          </span>
+            <span class="size-1.5 rounded-full bg-emerald-500"></span>${t("\n            Ativo\n          ")}</span>
         `;
     }
   }
@@ -302,7 +295,7 @@ export class OmpSchedulesView extends LitElement {
               <span class="${this.loading ? "animate-spin" : ""}">
                 ${renderRefreshIcon("size-3.5")}
               </span>
-              <span>${this.loading ? "Atualizando…" : "Atualizar"}</span>
+              <span>${this.loading ? "Atualizando…" : t("Atualizar")}</span>
             </button>
 
             <button
@@ -323,9 +316,8 @@ export class OmpSchedulesView extends LitElement {
                 <div class="size-12 mx-auto rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
                   ${renderScheduleIcon("size-6")}
                 </div>
-                <h3 class="text-base font-bold text-[var(--omp-text-primary)]">Nenhum workspace ativo</h3>
-                <p class="text-xs text-[var(--omp-text-muted)] max-w-sm mx-auto">
-                  Abra um projeto na barra lateral para carregar os agendamentos salvos em <code>.omp-web/schedule-prompts.json</code>.
+                <h3 class="text-base font-bold text-[var(--omp-text-primary)]">${t("Nenhum workspace ativo")}</h3>
+                <p class="text-xs text-[var(--omp-text-muted)] max-w-sm mx-auto">${t("\n                  Abra um projeto na barra lateral para carregar os agendamentos salvos em ")}<code>.omp-web/schedule-prompts.json</code>.
                 </p>
               </div>
             `
@@ -345,17 +337,17 @@ export class OmpSchedulesView extends LitElement {
                 </div>
 
                 <div class="p-4 rounded-3xl omp-settings-card border-l-2 border-l-indigo-500/60 dark:border-l-indigo-400/60 flex flex-col shadow-xs" style="clip-path: var(--clip-path-squircle-28, none);">
-                  <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Execuções</span>
+                  <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">${t("Execuções")}</span>
                   <span class="text-2xl font-extrabold text-[var(--omp-text-primary)] mt-1">${totalRuns}</span>
                   <span class="text-[11px] text-[var(--omp-text-muted)] mt-0.5 opacity-80">Disparos acumulados</span>
                 </div>
 
                 <div class="p-4 rounded-3xl omp-settings-card border-l-2 border-l-purple-500/60 dark:border-l-purple-400/60 flex flex-col shadow-xs" style="clip-path: var(--clip-path-squircle-28, none);">
-                  <span class="text-xs font-medium text-purple-600 dark:text-purple-400">Próximo Disparo</span>
+                  <span class="text-xs font-medium text-purple-600 dark:text-purple-400">${t("Próximo Disparo")}</span>
                   <span class="text-base font-extrabold text-[var(--omp-text-primary)] mt-2 truncate">
-                    ${nextRunTime ?? "Nenhum"}
+                    ${nextRunTime ?? t("Nenhum")}
                   </span>
-                  <span class="text-[11px] text-[var(--omp-text-muted)] mt-0.5 opacity-80">Agendado</span>
+                  <span class="text-[11px] text-[var(--omp-text-muted)] mt-0.5 opacity-80">${t("Agendado")}</span>
                 </div>
               </div>
 
@@ -436,9 +428,9 @@ export class OmpSchedulesView extends LitElement {
 
           <!-- Metadata line -->
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--omp-text-muted)]">
-            <span>Próxima: <strong class="text-[var(--omp-text-primary)]">${formatDate(job.nextRun)}</strong></span>
-            <span>Última: <strong class="text-[var(--omp-text-primary)]">${formatDate(job.lastRun)}</strong></span>
-            <span>Execuções: <strong class="text-[var(--omp-text-primary)]">${job.runCount || 0}</strong></span>
+            <span>${t("Próxima: ")}<strong class="text-[var(--omp-text-primary)]">${formatDate(job.nextRun)}</strong></span>
+            <span>${t("Última: ")}<strong class="text-[var(--omp-text-primary)]">${formatDate(job.lastRun)}</strong></span>
+            <span>${t("Execuções: ")}<strong class="text-[var(--omp-text-primary)]">${job.runCount || 0}</strong></span>
           </div>
         </div>
 
@@ -448,7 +440,7 @@ export class OmpSchedulesView extends LitElement {
             type="button"
             class="px-3 py-1.5 rounded-xl omp-settings-card text-xs font-semibold text-[var(--omp-text-primary)] hover:opacity-90 transition-all cursor-pointer shadow-xs ${isBusy ? "opacity-50 cursor-not-allowed" : ""}"
             ?disabled=${isBusy}
-            title="Disparar execução agora"
+            title="${t("Disparar execução agora")}"
             @click=${() => void this.handleRun(job)}
           >
             ${isBusy ? "…" : "Run"}
@@ -467,11 +459,9 @@ export class OmpSchedulesView extends LitElement {
             type="button"
             class="px-2.5 py-1.5 rounded-xl text-rose-500 hover:bg-rose-500/10 transition-colors text-xs font-medium cursor-pointer ${isBusy ? "opacity-50 cursor-not-allowed" : ""}"
             ?disabled=${isBusy}
-            title="Excluir agendamento"
+            title="${t("Excluir agendamento")}"
             @click=${() => void this.handleDelete(job)}
-          >
-            Excluir
-          </button>
+          >${t("\n            Excluir\n          ")}</button>
         </div>
       </div>
     `;
@@ -485,7 +475,7 @@ export class OmpSchedulesView extends LitElement {
           style="clip-path: var(--clip-path-squircle-28, none);"
         >
           <div class="flex items-center justify-between pb-2 border-b border-black/8 dark:border-white/8">
-            <h3 class="text-base font-bold text-[var(--omp-text-primary)]">Novo Agendamento</h3>
+            <h3 class="text-base font-bold text-[var(--omp-text-primary)]">${t("Novo Agendamento")}</h3>
             <button
               type="button"
               class="p-1 rounded-lg text-[var(--omp-text-muted)] hover:text-[var(--omp-text-primary)]"
@@ -501,11 +491,11 @@ export class OmpSchedulesView extends LitElement {
 
           <form @submit=${(e: Event) => void this.handleCreateSubmit(e)} class="space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-[var(--omp-text-primary)] mb-1">Nome da Tarefa</label>
+              <label class="block text-xs font-semibold text-[var(--omp-text-primary)] mb-1">${t("Nome da Tarefa")}</label>
               <input
                 type="text"
                 class="w-full px-3 py-2 rounded-xl omp-settings-card border border-black/10 dark:border-white/10 text-xs text-[var(--omp-text-primary)] outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                placeholder="Ex: Resumo Diário, Backup de Notas"
+                placeholder="${t("Ex: Resumo Diário, Backup de Notas")}"
                 .value=${this.formName}
                 @input=${(e: Event) => (this.formName = (e.target as HTMLInputElement).value)}
                 required
@@ -520,9 +510,9 @@ export class OmpSchedulesView extends LitElement {
                   .value=${this.formType}
                   @change=${(e: Event) => (this.formType = (e.target as HTMLSelectElement).value as CronJobType)}
                 >
-                  <option value="cron">Cron (Expressão padrão)</option>
+                  <option value="cron">${t("Cron (Expressão padrão)")}</option>
                   <option value="interval">Intervalo (ex: 30m, 1h)</option>
-                  <option value="once">Execução Única (Data ISO)</option>
+                  <option value="once">${t("Execução Única (Data ISO)")}</option>
                 </select>
               </div>
 
@@ -541,7 +531,7 @@ export class OmpSchedulesView extends LitElement {
 
             <div>
               <label class="block text-xs font-semibold text-[var(--omp-text-primary)] mb-1">
-                Agendamento (${this.formType === "cron" ? "Expressão Cron" : this.formType === "interval" ? "Duração" : "Data"})
+                Agendamento (${this.formType === "cron" ? t("Expressão Cron") : this.formType === "interval" ? t("Duração") : "Data"})
               </label>
               <input
                 type="text"
@@ -563,16 +553,12 @@ export class OmpSchedulesView extends LitElement {
                   type="button"
                   class="px-2 py-0.5 rounded-lg text-[10px] bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--omp-text-muted)]"
                   @click=${() => { this.formType = "cron"; this.formSchedule = "0 9 * * *"; }}
-                >
-                  Diário 09:00
-                </button>
+                >${t("\n                  Diário 09:00\n                ")}</button>
                 <button
                   type="button"
                   class="px-2 py-0.5 rounded-lg text-[10px] bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--omp-text-muted)]"
                   @click=${() => { this.formType = "cron"; this.formSchedule = "0 0 * * 1"; }}
-                >
-                  Semanal (Segunda)
-                </button>
+                >${t("\n                  Semanal (Segunda)\n                ")}</button>
               </div>
             </div>
 
@@ -583,7 +569,7 @@ export class OmpSchedulesView extends LitElement {
               <textarea
                 rows="4"
                 class="w-full px-3 py-2 rounded-xl omp-settings-card border border-black/10 dark:border-white/10 font-mono text-xs text-[var(--omp-text-primary)] outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                placeholder=${this.formTarget === "command" ? "git pull && bun test" : "Revise os últimos commits e gere um changelog resumido"}
+                placeholder=${this.formTarget === "command" ? "git pull && bun test" : t("Revise os últimos commits e gere um changelog resumido")}
                 .value=${this.formContent}
                 @input=${(e: Event) => (this.formContent = (e.target as HTMLTextAreaElement).value)}
                 required
@@ -591,11 +577,11 @@ export class OmpSchedulesView extends LitElement {
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-[var(--omp-text-primary)] mb-1">Descrição (Opcional)</label>
+              <label class="block text-xs font-semibold text-[var(--omp-text-primary)] mb-1">${t("Descrição (Opcional)")}</label>
               <input
                 type="text"
                 class="w-full px-3 py-2 rounded-xl omp-settings-card border border-black/10 dark:border-white/10 text-xs text-[var(--omp-text-primary)] outline-none"
-                placeholder="Ex: Executado toda manhã para auditar o repositório"
+                placeholder="${t("Ex: Executado toda manhã para auditar o repositório")}"
                 .value=${this.formDescription}
                 @input=${(e: Event) => (this.formDescription = (e.target as HTMLInputElement).value)}
               />
@@ -606,15 +592,13 @@ export class OmpSchedulesView extends LitElement {
                 type="button"
                 class="px-4 py-2 rounded-xl omp-settings-card text-xs font-semibold text-[var(--omp-text-primary)] hover:opacity-90"
                 @click=${() => (this.isCreateModalOpen = false)}
-              >
-                Cancelar
-              </button>
+              >${t("\n                Cancelar\n              ")}</button>
               <button
                 type="submit"
                 class="px-4 py-2 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold hover:opacity-90 transition-all ${this.actionInProgress === "create" ? "opacity-60 cursor-not-allowed" : ""}"
                 ?disabled=${this.actionInProgress === "create"}
               >
-                ${this.actionInProgress === "create" ? "Criando…" : "Salvar Agendamento"}
+                ${this.actionInProgress === "create" ? "Criando…" : t("Salvar Agendamento")}
               </button>
             </div>
           </form>

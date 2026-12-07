@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { usageApi, type UsageResponse, type UsageReport, type UsageLimit } from "../api/clients";
@@ -41,7 +42,7 @@ export class OmpUsageView extends LitElement {
   private formatResetTime(timestamp?: number): string {
     if (!timestamp) return "—";
     const diff = timestamp - Date.now();
-    if (diff <= 0) return "Agora";
+    if (diff <= 0) return t("Agora");
     const mins = Math.floor(diff / (1000 * 60));
     if (mins < 60) return `${mins}m`;
     const hours = Math.floor(mins / 60);
@@ -82,10 +83,8 @@ export class OmpUsageView extends LitElement {
         <!-- Top bar with refresh button -->
         <div class="flex items-center justify-between pb-2 border-b border-black/8 dark:border-white/8">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[var(--omp-text-primary)] tracking-tight">Uso & Métricas</h1>
-            <p class="text-xs text-[var(--omp-text-muted)] mt-0.5">
-              Consumo de tokens, rate limits e renovação de cotas de IA
-            </p>
+            <h1 class="text-xl sm:text-2xl font-bold text-[var(--omp-text-primary)] tracking-tight">${t("Uso & Métricas")}</h1>
+            <p class="text-xs text-[var(--omp-text-muted)] mt-0.5">${t("\n              Consumo de tokens, rate limits e renovação de cotas de IA\n            ")}</p>
           </div>
 
           <button
@@ -98,7 +97,7 @@ export class OmpUsageView extends LitElement {
             <span class="${this.loading ? "animate-spin" : ""}">
               ${renderRefreshIcon("size-3.5")}
             </span>
-            <span>${this.loading ? "Atualizando…" : "Atualizar"}</span>
+            <span>${this.loading ? "Atualizando…" : t("Atualizar")}</span>
           </button>
         </div>
 
@@ -119,19 +118,19 @@ export class OmpUsageView extends LitElement {
           <div class="p-4 rounded-3xl omp-settings-card border-l-2 ${hasWarnings ? "border-l-amber-500/60 dark:border-l-amber-400/60 bg-amber-500/5" : "border-l-emerald-500/60 dark:border-l-emerald-400/60 bg-emerald-500/5"} flex flex-col shadow-xs" style="clip-path: var(--clip-path-squircle-28, none);">
             <span class="text-xs font-medium ${hasWarnings ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"}">Status</span>
             <span class="text-2xl font-extrabold mt-1 ${hasWarnings ? "text-amber-500" : "text-emerald-500"}">
-              ${hasWarnings ? "Atenção" : "Normal"}
+              ${hasWarnings ? t("Atenção") : "Normal"}
             </span>
             <span class="text-[11px] text-[var(--omp-text-muted)] mt-0.5 opacity-80">
-              ${hasWarnings ? "Próximo do limite" : "Saudável"}
+              ${hasWarnings ? t("Próximo do limite") : t("Saudável")}
             </span>
           </div>
 
           <div class="p-4 rounded-3xl omp-settings-card border-l-2 border-l-purple-500/60 dark:border-l-purple-400/60 flex flex-col shadow-xs" style="clip-path: var(--clip-path-squircle-28, none);">
-            <span class="text-xs font-medium text-purple-600 dark:text-purple-400">Próximo Reset</span>
+            <span class="text-xs font-medium text-purple-600 dark:text-purple-400">${t("Próximo Reset")}</span>
             <span class="text-2xl font-extrabold text-[var(--omp-text-primary)] font-mono mt-1">
               ${this.formatResetTime(nextReset)}
             </span>
-            <span class="text-[11px] text-[var(--omp-text-muted)] mt-0.5 opacity-80">Renovação</span>
+            <span class="text-[11px] text-[var(--omp-text-muted)] mt-0.5 opacity-80">${t("Renovação")}</span>
           </div>
         </div>
 
@@ -139,7 +138,7 @@ export class OmpUsageView extends LitElement {
         ${this.error
         ? html`
               <div class="p-6 rounded-3xl border border-red-500/20 bg-red-500/10 text-center text-red-500 text-sm">
-                <p class="font-bold">Erro ao obter métricas de uso</p>
+                <p class="font-bold">${t("Erro ao obter métricas de uso")}</p>
                 <p class="text-xs opacity-80 mt-1">${this.error}</p>
                 <button
                   type="button"
@@ -156,7 +155,7 @@ export class OmpUsageView extends LitElement {
                   <div class="size-14 rounded-2xl bg-black/5 dark:bg-white/5 flex items-center justify-center mb-3 text-[var(--omp-text-muted)]">
                     ${renderUsageIcon("size-7")}
                   </div>
-                  <span class="text-base font-bold text-[var(--omp-text-primary)]">Nenhum dado de uso registrado</span>
+                  <span class="text-base font-bold text-[var(--omp-text-primary)]">${t("Nenhum dado de uso registrado")}</span>
                   <p class="text-xs text-[var(--omp-text-muted)] max-w-sm mt-1">
                     Conecte provedores via /login para acompanhar limites e cotas.
                   </p>

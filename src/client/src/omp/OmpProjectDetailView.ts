@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { ProjectCardData } from "./OmpProjectsView";
@@ -63,38 +64,38 @@ export class OmpProjectDetailView extends LitElement {
       id: "proj-1",
       name: "omp-web",
       path: "~/code/omp-web",
-      description: "Frontend & Client Engine do Oh My Pi com interface acrílica e suporte a subagentes",
+      description: t("Frontend & Client Engine do Oh My Pi com interface acrílica e suporte a subagentes"),
       image: "/static/omplabs/omp-appearance-cover-image-small--2.jpg",
     },
     {
       id: "proj-2",
       name: "oh-my-pi",
       path: "~/code/oh-my-pi",
-      description: "Core harness, execução de subagentes paralelos e orquestração de runtime",
+      description: t("Core harness, execução de subagentes paralelos e orquestração de runtime"),
       image: "/static/omplabs/omp-gaming-cover-image-small.jpg",
     },
     {
       id: "proj-3",
       name: "api-backend",
       path: "~/code/api-backend",
-      description: "Servidor REST, conexões WebSocket, gestão de autenticação e workers assíncronos",
+      description: t("Servidor REST, conexões WebSocket, gestão de autenticação e workers assíncronos"),
       image: "/static/omplabs/omp-vision-cover-image-small.jpg",
     },
     {
       id: "proj-4",
       name: "ai-memory",
       path: "~/code/ai-memory",
-      description: "Mecanismo persistente de memória de longo prazo e continuidade entre sessões",
+      description: t("Mecanismo persistente de memória de longo prazo e continuidade entre sessões"),
       image: "/static/omplabs/audio-expression-cover-image-small.jpg",
     },
   ];
 
   private readonly fallbackSessions: SidebarSession[] = [
-    { id: "sess-1", title: "Refatorar sidebar e projetos", updatedAt: "5m atrás", projectId: "proj-1" },
-    { id: "sess-2", title: "Ajustar streaming de tokens", updatedAt: "1h atrás", projectId: "proj-1" },
+    { id: "sess-1", title: t("Refatorar sidebar e projetos"), updatedAt: t("5m atrás"), projectId: "proj-1" },
+    { id: "sess-2", title: "Ajustar streaming de tokens", updatedAt: t("1h atrás"), projectId: "proj-1" },
     { id: "sess-3", title: "Arquitetura do sessiond", updatedAt: "Ontem", projectId: "proj-1", isLoggedOut: true },
-    { id: "sess-4", title: "Configurações de modelo e chaves", updatedAt: "3d atrás", projectId: "proj-1", isLoggedOut: true },
-    { id: "sess-5", title: "Setup inicial do backend", updatedAt: "2d atrás", projectId: "proj-2", isLoggedOut: true },
+    { id: "sess-4", title: t("Configurações de modelo e chaves"), updatedAt: t("3d atrás"), projectId: "proj-1", isLoggedOut: true },
+    { id: "sess-5", title: "Setup inicial do backend", updatedAt: t("2d atrás"), projectId: "proj-2", isLoggedOut: true },
   ];
 
   private getCurrentProject(): ProjectCardData {
@@ -253,8 +254,8 @@ export class OmpProjectDetailView extends LitElement {
               <!-- Top Right 3-Dots Action Button & Menu on Right Side with Generous Margin -->
               <button
                 type="button"
-                title="Opções do projeto"
-                aria-label="Opções do projeto"
+                title="${t("Opções do projeto")}"
+                aria-label="${t("Opções do projeto")}"
                 class="absolute flex items-center justify-center size-8 rounded-xl bg-black/60 hover:bg-black/85 backdrop-blur-md text-white shadow-md cursor-pointer transition-all duration-200 ${
                   this.isMenuOpen ? "opacity-100 scale-105" : "opacity-0 group-hover:opacity-100 hover:scale-105"
                 } z-20 select-none"
@@ -310,7 +311,7 @@ export class OmpProjectDetailView extends LitElement {
                         <span style="color: #ef4444; display: flex;">
                           ${renderTrashIcon("size-4")}
                         </span>
-                        <span style="color: #ef4444;">Excluir</span>
+                        <span style="color: #ef4444;">${t("Excluir")}</span>
                       </button>
                     </div>
                   `
@@ -359,7 +360,7 @@ export class OmpProjectDetailView extends LitElement {
                   type="button"
                   class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-foreground-800 transition-colors cursor-pointer"
                   @click=${() => {
-        const newBranch = prompt("Nome do novo workspace/branch:", "feat/nova-feature");
+        const newBranch = prompt(t("Nome do novo workspace/branch:"), t("feat/nova-feature"));
         if (newBranch && newBranch.trim()) {
           this.branches = [
             ...projectBranches,
@@ -370,7 +371,7 @@ export class OmpProjectDetailView extends LitElement {
       }}
                 >
                   ${renderPlusIcon("size-3.5")}
-                  <span>Novo Workspace</span>
+                  <span>${t("Novo Workspace")}</span>
                 </button>
               </div>
 
@@ -437,9 +438,7 @@ export class OmpProjectDetailView extends LitElement {
             <div class="w-full flex flex-col gap-3 mt-2">
               <div class="flex items-center justify-between px-1">
                 <div class="flex items-center gap-2">
-                  <h2 class="text-base font-extrabold text-foreground-900 font-sans">
-                    Sessões Recentes
-                  </h2>
+                  <h2 class="text-base font-extrabold text-foreground-900 font-sans">${t("\n                    Sessões Recentes\n                  ")}</h2>
                   <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-foreground-600 dark:text-foreground-400">
                     ${projectSessions.length}
                   </span>
@@ -471,9 +470,7 @@ export class OmpProjectDetailView extends LitElement {
                                 </span>
                                 ${isRecent && !session.archived
               ? html`
-                                      <span class="text-xs font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                        Última
-                                      </span>
+                                      <span class="text-xs font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${t("\n                                        Última\n                                      ")}</span>
                                     `
               : nothing}
                               </div>
@@ -499,7 +496,7 @@ export class OmpProjectDetailView extends LitElement {
                   `
         : html`
                     <div class="p-8 rounded-3xl border border-dashed border-black/10 dark:border-white/10 text-center flex flex-col items-center justify-center text-foreground-500">
-                      <span class="text-sm font-bold text-foreground-800 mb-1">Nenhuma sessão encontrada</span>
+                      <span class="text-sm font-bold text-foreground-800 mb-1">${t("Nenhuma sessão encontrada")}</span>
                       <p class="text-xs max-w-sm mb-4">
                         Inicie uma nova sessão de desenvolvimento no repositório ${currentProject.name}.
                       </p>
@@ -509,7 +506,7 @@ export class OmpProjectDetailView extends LitElement {
                         @click=${() => this.dispatchEvent(new CustomEvent("start-new-session", { detail: { projectId: this.projectId }, bubbles: true, composed: true }))}
                       >
                         <span class="text-sm font-light leading-none">+</span>
-                        <span>Iniciar Nova Sessão</span>
+                        <span>${t("Iniciar Nova Sessão")}</span>
                       </button>
                     </div>
                   `}

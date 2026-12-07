@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import "./OmpStatusButton";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
@@ -144,7 +145,7 @@ export class OmpLoginModal extends LitElement {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          this.errorMessage = data.error || "Token de acesso inválido";
+          this.errorMessage = data.error || t("Token de acesso inválido");
           this.isLoading = false;
           return;
         }
@@ -167,7 +168,7 @@ export class OmpLoginModal extends LitElement {
           this.handleClose();
         }, 400);
       } catch {
-        this.errorMessage = "Erro de conexão ao autenticar token";
+        this.errorMessage = t("Erro de conexão ao autenticar token");
         this.isLoading = false;
       }
       return;
@@ -180,11 +181,11 @@ export class OmpLoginModal extends LitElement {
         return;
       }
       if (this.password !== this.confirmPassword) {
-        this.errorMessage = "As senhas não coincidem";
+        this.errorMessage = t("As senhas não coincidem");
         return;
       }
       if (this.password.length < 6) {
-        this.errorMessage = "A senha deve ter no mínimo 6 caracteres";
+        this.errorMessage = t("A senha deve ter no mínimo 6 caracteres");
         return;
       }
 
@@ -202,7 +203,7 @@ export class OmpLoginModal extends LitElement {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          this.errorMessage = data.error || "Erro ao configurar credenciais";
+          this.errorMessage = data.error || t("Erro ao configurar credenciais");
           this.isLoading = false;
           return;
         }
@@ -226,7 +227,7 @@ export class OmpLoginModal extends LitElement {
           this.handleClose();
         }, 400);
       } catch {
-        this.errorMessage = "Erro de conexão ao salvar credenciais";
+        this.errorMessage = t("Erro de conexão ao salvar credenciais");
         this.isLoading = false;
       }
       return;
@@ -250,7 +251,7 @@ export class OmpLoginModal extends LitElement {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        this.errorMessage = data.error || "Usuário ou senha incorretos";
+        this.errorMessage = data.error || t("Usuário ou senha incorretos");
         this.isLoading = false;
         return;
       }
@@ -273,7 +274,7 @@ export class OmpLoginModal extends LitElement {
         this.handleClose();
       }, 400);
     } catch {
-      this.errorMessage = "Erro de conexão ao realizar login";
+      this.errorMessage = t("Erro de conexão ao realizar login");
       this.isLoading = false;
     }
   }
@@ -669,10 +670,10 @@ export class OmpLoginModal extends LitElement {
           <div class="omp-squircle-card">
             <!-- Header: Title + Close -->
             <div class="omp-squircle-header">
-              <h2 class="omp-squircle-title" id="login-title">${this.setupRequired ? "Primeiro Acesso" : this.tokenMode ? "Token de Acesso" : "Entrar"}</h2>
+              <h2 class="omp-squircle-title" id="login-title">${this.setupRequired ? "Primeiro Acesso" : this.tokenMode ? "Token de Acesso" : t("Entrar")}</h2>
               <button
                 type="button"
-                aria-label="Fechar"
+                aria-label="${t("Fechar")}"
                 class="omp-squircle-close"
                 @click=${() => this.handleClose()}
               >
@@ -696,7 +697,7 @@ export class OmpLoginModal extends LitElement {
                       <input
                         id="login-token-input"
                         type="password"
-                        placeholder="Token de 64 caracteres"
+                        placeholder="${t("Token de 64 caracteres")}"
                         .value=${this.token}
                         @input=${(e: Event) => (this.token = (e.target as HTMLInputElement).value)}
                         class="omp-squircle-input"
@@ -720,7 +721,7 @@ export class OmpLoginModal extends LitElement {
                         id="login-username-input"
                         type="text"
                         autocomplete="username"
-                        placeholder="Como quer ser chamado? (ex: João, Ruan)"
+                        placeholder="${t("Como quer ser chamado? (ex: João, Ruan)")}"
                         .value=${this.username}
                         @input=${(e: Event) => (this.username = (e.target as HTMLInputElement).value)}
                         class="omp-squircle-input"
@@ -732,9 +733,7 @@ export class OmpLoginModal extends LitElement {
 
                 <!-- Password (Squircle-16) -->
                 <div class="omp-squircle-field">
-                  <label for="login-password-input" class="omp-squircle-label">
-                    Senha de acesso
-                  </label>
+                  <label for="login-password-input" class="omp-squircle-label">${t("\n                    Senha de acesso\n                  ")}</label>
                   <div class="omp-squircle-input-wrapper">
                     <div class="omp-squircle-input-row">
                       <div class="omp-squircle-input-icon">
@@ -744,7 +743,7 @@ export class OmpLoginModal extends LitElement {
                         id="login-password-input"
                         type=${this.showPassword ? "text" : "password"}
                         autocomplete=${this.setupRequired ? "new-password" : "current-password"}
-                        placeholder=${this.setupRequired ? "Mínimo 6 caracteres" : "••••••••"}
+                        placeholder=${this.setupRequired ? t("Mínimo 6 caracteres") : "••••••••"}
                         .value=${this.password}
                         @input=${(e: Event) => (this.password = (e.target as HTMLInputElement).value)}
                         class="omp-squircle-input"
@@ -807,7 +806,7 @@ export class OmpLoginModal extends LitElement {
                   size="lg"
                   button-class="omp-squircle-submit-btn"
                   .status=${this.isSuccess ? "success" : this.isLoading ? "loading" : "neutral"}
-                  .label=${this.isSuccess ? "Conectado" : this.isLoading ? (this.setupRequired ? "Salvando..." : "Entrando...") : (this.setupRequired ? "Criar Administrador" : this.tokenMode ? "Entrar com Token" : "Entrar")}
+                  .label=${this.isSuccess ? t("Conectado") : this.isLoading ? (this.setupRequired ? "Salvando..." : "Entrando...") : (this.setupRequired ? t("Criar Administrador") : this.tokenMode ? t("Entrar com Token") : t("Entrar"))}
                   .showIcon=${false}
                   ?disabled=${this.isLoading || this.isSuccess}
                 ></omp-status-button>
@@ -819,7 +818,7 @@ export class OmpLoginModal extends LitElement {
                       style="background: none; border: none; font-size: 11px; color: var(--omp-muted-450, #8b949e); cursor: pointer; text-decoration: underline;"
                       @click=${() => { this.tokenMode = !this.tokenMode; this.errorMessage = ""; }}
                     >
-                      ${this.tokenMode ? "Voltar para Usuário e Senha" : "Ou entrar com Token direto"}
+                      ${this.tokenMode ? t("Voltar para Usuário e Senha") : "Ou entrar com Token direto"}
                     </button>
                   </div>
                 ` : nothing}

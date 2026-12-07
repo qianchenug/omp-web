@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { SessionModel } from "../../../shared/apiTypes";
@@ -27,17 +28,17 @@ export interface ModelRoleItem {
 }
 
 export const TUI_ROLES: ModelRoleItem[] = [
-  { id: "default", tag: "@default", name: "Padrão", desc: "Modelo principal para chat e raciocínio geral", color: "text-emerald-500" },
+  { id: "default", tag: "@default", name: t("Padrão"), desc: t("Modelo principal para chat e raciocínio geral"), color: "text-emerald-500" },
   { id: "smol", tag: "@smol", name: "Fast / Smol", desc: "Fast execution for everyday tasks and quick edits", color: "text-amber-500" },
   { id: "slow", tag: "@slow", name: "Thinking / Slow", desc: "Deep reasoning and architecture planning", color: "text-blue-500" },
   { id: "tiny", tag: "@tiny", name: "Tiny", desc: "Ultra-lightweight or local models for syntax repairs", color: "text-purple-500" },
   { id: "advisor", tag: "@advisor", name: "Advisor", desc: "Strategy, sales, and architecture advisor", color: "text-cyan-500" },
   { id: "image", tag: "@image", name: "Imagem", desc: "Image generation and transformation", color: "text-pink-500" },
-  { id: "vision", tag: "@vision", name: "Visão", desc: "Multimodal analysis of images and screenshots", color: "text-rose-500" },
+  { id: "vision", tag: "@vision", name: t("Visão"), desc: "Multimodal analysis of images and screenshots", color: "text-rose-500" },
   { id: "commit", tag: "@commit", name: "Commit", desc: "Semantic commit message generation", color: "text-orange-500" },
   { id: "plan", tag: "@plan", name: "Arquiteto", desc: "Execution plan generation and validation", color: "text-indigo-500" },
   { id: "task", tag: "@task", name: "Subtarefa", desc: "Autonomous execution of subtasks and subagents", color: "text-teal-500" },
-  { id: "memory", tag: "@memory", name: "Memória", desc: "Extraction, summarization, and memory consolidation", color: "text-yellow-500" },
+  { id: "memory", tag: "@memory", name: t("Memória"), desc: "Extraction, summarization, and memory consolidation", color: "text-yellow-500" },
   { id: "web", tag: "@web", name: "Web Search", desc: "Web search and data scraping", color: "text-green-500" },
 ];
 
@@ -140,7 +141,7 @@ export class OmpModelsView extends LitElement {
       id: cat.toLowerCase(),
       label: cat,
     }));
-    return [{ id: "all", label: "Todos os Provedores" }, ...categories];
+    return [{ id: "all", label: t("Todos os Provedores") }, ...categories];
   }
 
   /**
@@ -167,17 +168,17 @@ export class OmpModelsView extends LitElement {
 
   private renderRoleSummary() {
     const roles = [
-      { id: "default", label: "Padrão", icon: renderSparklesIcon, color: "text-emerald-500" },
+      { id: "default", label: t("Padrão"), icon: renderSparklesIcon, color: "text-emerald-500" },
       { id: "slow", label: "Slow", icon: renderBrainIcon, color: "text-blue-500" },
       { id: "smol", label: "Smol", icon: renderBoltIcon, color: "text-amber-500" },
     ];
     return html`
-      <section class="flex flex-col gap-3" aria-label="Modelos por papel">
+      <section class="flex flex-col gap-3" aria-label="${t("Modelos por papel")}">
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <h2 class="text-sm font-semibold text-foreground-900">Em uso</h2>
           <div class="flex items-center gap-2">
-            <span class="text-xs text-foreground-600">Raciocínio</span>
-            <div class="flex items-center gap-0.5 p-0.5 rounded-xl bg-black/5 dark:bg-white/5" role="group" aria-label="Nível de raciocínio">
+            <span class="text-xs text-foreground-600">${t("Raciocínio")}</span>
+            <div class="flex items-center gap-0.5 p-0.5 rounded-xl bg-black/5 dark:bg-white/5" role="group" aria-label="${t("Nível de raciocínio")}">
               ${["off", "low", "medium", "high"].map(
                 (lvl) => html`
                   <button
@@ -220,7 +221,7 @@ export class OmpModelsView extends LitElement {
                           </div>
                         </div>
                       `
-                    : html`<span class="text-sm text-foreground-600">Não configurado</span>`}
+                    : html`<span class="text-sm text-foreground-600">${t("Não configurado")}</span>`}
                 </div>
               `,
               { radius: 28 },
@@ -259,7 +260,7 @@ export class OmpModelsView extends LitElement {
 
           <div class="flex items-center gap-1.5 flex-wrap min-h-[22px]">
             ${m.contextWindow ? html`<span class="${badge} font-mono">${Math.round(m.contextWindow / 1000)}k</span>` : nothing}
-            ${m.reasoning ? html`<span class="${badge}" title="Suporta raciocínio profundo">Thinking</span>` : nothing}
+            ${m.reasoning ? html`<span class="${badge}" title="${t("Suporta raciocínio profundo")}">Thinking</span>` : nothing}
             ${assigned.map((r) => html`<span class="text-[11px] px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 font-mono font-semibold text-foreground-900">${r.tag}</span>`)}
           </div>
 
@@ -272,7 +273,7 @@ export class OmpModelsView extends LitElement {
               ?disabled=${isActive}
               @click=${() => this.handleSelectModel(m, false, "default")}
             >
-              ${isActive ? "Em uso na sessão" : "Usar na sessão"}
+              ${isActive ? t("Em uso na sessão") : t("Usar na sessão")}
             </button>
             <div class="relative">
               <button
@@ -343,7 +344,7 @@ export class OmpModelsView extends LitElement {
 
         ${this.renderRoleSummary()}
 
-        <section class="flex flex-col gap-4" aria-label="Catálogo">
+        <section class="flex flex-col gap-4" aria-label="${t("Catálogo")}">
           <div class="flex flex-col gap-3">
             ${this.surface(
               html`
@@ -355,7 +356,7 @@ export class OmpModelsView extends LitElement {
                   <input
                     type="text"
                     class="flex-1 min-w-0 bg-transparent text-sm text-foreground-900 placeholder:text-foreground-600 outline-none"
-                    placeholder="Buscar modelo ou provedor"
+                    placeholder="${t("Buscar modelo ou provedor")}"
                     .value=${this.searchQuery}
                     @input=${(e: Event) => { this.searchQuery = (e.target as HTMLInputElement).value; }}
                   />
@@ -383,7 +384,7 @@ export class OmpModelsView extends LitElement {
           ${filtered.length === 0
             ? html`
                 <div class="py-16 text-center text-foreground-600 text-sm">
-                  ${this.models.length === 0 ? "Nenhum modelo disponível." : "Nenhum modelo corresponde à busca."}
+                  ${this.models.length === 0 ? t("Nenhum modelo disponível.") : t("Nenhum modelo corresponde à busca.")}
                 </div>
               `
             : html`<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map((m) => this.renderModelCard(m))}</div>`}

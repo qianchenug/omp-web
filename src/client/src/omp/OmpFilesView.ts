@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { Workspace, FileTreeEntry, FileContentResponse } from "../api";
@@ -190,10 +191,8 @@ export class OmpFilesView extends LitElement {
           <div class="size-16 rounded-3xl omp-settings-card flex items-center justify-center mb-4 text-[var(--omp-text-muted)]">
             ${renderFolderIcon("size-8")}
           </div>
-          <h2 class="text-xl font-bold text-[var(--omp-text-primary)] mb-1">Nenhum Workspace Ativo</h2>
-          <p class="text-sm opacity-80 max-w-sm">
-            Selecione um projeto e workspace na barra lateral para explorar os arquivos.
-          </p>
+          <h2 class="text-xl font-bold text-[var(--omp-text-primary)] mb-1">${t("Nenhum Workspace Ativo")}</h2>
+          <p class="text-sm opacity-80 max-w-sm">${t("\n            Selecione um projeto e workspace na barra lateral para explorar os arquivos.\n          ")}</p>
         </div>
       `;
     }
@@ -223,7 +222,7 @@ export class OmpFilesView extends LitElement {
               <div class="flex items-center gap-1.5 min-w-0">
                 ${renderFolderIcon("size-4 text-[var(--omp-primary)]")}
                 <span class="text-xs font-bold text-[var(--omp-text-primary)] truncate">
-                  ${this.currentPath ? `/${this.currentPath}` : (this.workspace.name || "Arquivos")}
+                  ${this.currentPath ? `/${this.currentPath}` : (this.workspace.name || t("Arquivos"))}
                 </span>
               </div>
               <button
@@ -238,7 +237,7 @@ export class OmpFilesView extends LitElement {
 
             <input
               type="text"
-              placeholder="Filtrar arquivos..."
+              placeholder="${t("Filtrar arquivos...")}"
               .value=${this.searchQuery}
               @input=${(e: Event) => {
         this.searchQuery = (e.target as HTMLInputElement).value;
@@ -254,7 +253,7 @@ export class OmpFilesView extends LitElement {
                     @click=${() => this.handleGoUp()}
                   >
                     ${renderArrowLeftIcon("size-3")}
-                    <span>Voltar pasta</span>
+                    <span>${t("Voltar pasta")}</span>
                   </button>
                 `
         : nothing}
@@ -263,11 +262,11 @@ export class OmpFilesView extends LitElement {
           <!-- Entries List -->
           <div class="flex-1 overflow-y-auto p-2 space-y-0.5">
             ${this.loading
-        ? html`<div class="p-4 text-xs text-center text-[var(--omp-text-muted)] font-mono">Carregando...</div>`
+        ? html`<div class="p-4 text-xs text-center text-[var(--omp-text-muted)] font-mono">${t("Carregando...")}</div>`
         : this.error
           ? html`<div class="p-4 text-xs text-center text-red-500 font-mono">${this.error}</div>`
           : filtered.length === 0
-            ? html`<div class="p-4 text-xs text-center text-[var(--omp-text-muted)] font-mono">Vazio</div>`
+            ? html`<div class="p-4 text-xs text-center text-[var(--omp-text-muted)] font-mono">${t("Vazio")}</div>`
             : filtered.map((entry) => {
               const isSelected = this.selectedPath === entry.path;
               const isDir = entry.type === "directory";
@@ -302,9 +301,7 @@ export class OmpFilesView extends LitElement {
         >
           ${this.loadingFile
         ? html`
-                <div class="size-full flex items-center justify-center text-xs font-mono text-[var(--omp-text-muted)]">
-                  Carregando arquivo...
-                </div>
+                <div class="size-full flex items-center justify-center text-xs font-mono text-[var(--omp-text-muted)]">${t("\n                  Carregando arquivo...\n                ")}</div>
               `
         : this.selectedFile
           ? html`
@@ -328,7 +325,7 @@ export class OmpFilesView extends LitElement {
                               @click=${() => void this.handleCopyContent()}
                             >
                               ${this.copied ? renderCheckIcon("size-3.5 text-emerald-500") : renderCopyIcon("size-3.5")}
-                              <span>${this.copied ? "Copiado!" : "Copiar"}</span>
+                              <span>${this.copied ? t("Copiado!") : t("Copiar")}</span>
                             </button>
                           `
               : nothing}
@@ -339,9 +336,7 @@ export class OmpFilesView extends LitElement {
                               target="_blank"
                               download
                               class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/8 hover:bg-black/10 dark:hover:bg-white/12 text-[var(--omp-text-primary)] transition-colors"
-                            >
-                              Baixar
-                            </a>
+                            >${t("\n                              Baixar\n                            ")}</a>
                           `
               : nothing}
                     </div>
@@ -365,7 +360,7 @@ export class OmpFilesView extends LitElement {
                               <div class="size-12 rounded-2xl bg-black/5 dark:bg-white/8 flex items-center justify-center mb-2">
                                 ${renderDocumentIcon("size-6")}
                               </div>
-                              <span class="text-sm font-semibold text-[var(--omp-text-primary)]">Arquivo Binário</span>
+                              <span class="text-sm font-semibold text-[var(--omp-text-primary)]">${t("Arquivo Binário")}</span>
                               <span class="text-xs opacity-60 mt-1 font-mono">${this.formatBytes(this.selectedFile.size)}</span>
                             </div>
                           `
@@ -379,8 +374,8 @@ export class OmpFilesView extends LitElement {
                     <div class="size-14 rounded-3xl bg-black/5 dark:bg-white/5 border border-black/8 dark:border-white/8 flex items-center justify-center mb-3">
                       ${renderDocumentIcon("size-7 opacity-60")}
                     </div>
-                    <span class="text-sm font-semibold text-[var(--omp-text-primary)]">Selecione um arquivo</span>
-                    <span class="text-xs opacity-75 mt-0.5">Navegue pelas pastas à esquerda para inspecionar</span>
+                    <span class="text-sm font-semibold text-[var(--omp-text-primary)]">${t("Selecione um arquivo")}</span>
+                    <span class="text-xs opacity-75 mt-0.5">${t("Navegue pelas pastas à esquerda para inspecionar")}</span>
                   </div>
                 `}
         </div>

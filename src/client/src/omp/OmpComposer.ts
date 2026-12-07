@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html, nothing, render } from "lit";
 import type {
   AskDialogQuestion,
@@ -210,7 +211,7 @@ export class OmpComposer extends LitElement {
   @property({ type: Boolean }) compact = false;
   @property({ type: Boolean }) isAskOpen = false;
   @property({ type: String }) askTitle =
-    "Qual abordagem você prefere para esta tarefa?";
+    t("Qual abordagem você prefere para esta tarefa?");
   @property({ attribute: false }) askOptions: AskOption[] = [];
   @property({ attribute: false }) projects: ComposerProject[] = [];
   @property({ type: String }) selectedProjectId = "proj-1";
@@ -359,62 +360,62 @@ export class OmpComposer extends LitElement {
       name: "model",
       label: "/model",
       title: "Switch Model",
-      desc: "Troca o modelo de raciocínio (Smart, Fast, Thinking)",
-      badge: "Modelo",
+      desc: t("Troca o modelo de raciocínio (Smart, Fast, Thinking)"),
+      badge: t("Modelo"),
     },
     {
       name: "clear",
       label: "/clear",
       title: "Clear Chat",
-      desc: "Limpa a conversa e o histórico visível do chat",
-      badge: "Sessão",
+      desc: t("Limpa a conversa e o histórico visível do chat"),
+      badge: t("Sessão"),
     },
     {
       name: "new",
       label: "/new",
       title: "New Session",
-      desc: "Inicia uma sessão de chat limpa no workspace",
-      badge: "Sessão",
+      desc: t("Inicia uma sessão de chat limpa no workspace"),
+      badge: t("Sessão"),
     },
     {
       name: "compact",
       label: "/compact",
       title: "Compact Session",
-      desc: "Resume o contexto da sessão para economizar tokens",
-      badge: "Sessão",
+      desc: t("Resume o contexto da sessão para economizar tokens"),
+      badge: t("Sessão"),
     },
     {
       name: "session",
       label: "/session",
       title: "Session Stats",
-      desc: "Exibe estatísticas de tokens, custo e mensagens",
-      badge: "Sessão",
+      desc: t("Exibe estatísticas de tokens, custo e mensagens"),
+      badge: t("Sessão"),
     },
     {
       name: "name",
       label: "/name",
       title: "Rename Session",
-      desc: "Define o nome de exibição desta sessão",
-      badge: "Sessão",
+      desc: t("Define o nome de exibição desta sessão"),
+      badge: t("Sessão"),
     },
     {
       name: "fork",
       label: "/fork",
       title: "Fork Session",
-      desc: "Bifurca a sessão a partir de uma mensagem anterior",
-      badge: "Sessão",
+      desc: t("Bifurca a sessão a partir de uma mensagem anterior"),
+      badge: t("Sessão"),
     },
     {
       name: "clone",
       label: "/clone",
       title: "Clone Session",
-      desc: "Duplica a sessão atual na posição exata",
-      badge: "Sessão",
+      desc: t("Duplica a sessão atual na posição exata"),
+      badge: t("Sessão"),
     },
     {
       name: "terminal",
       label: "/terminal",
-      title: "Terminal",
+      title: t("Terminal"),
       desc: "Open interactive terminal in active workspace",
       badge: "Workspace",
     },
@@ -430,13 +431,13 @@ export class OmpComposer extends LitElement {
       label: "/usage",
       title: "Usage & Metrics",
       desc: "Monitoramento de consumo de tokens e rate limits de IA",
-      badge: "Métricas",
+      badge: t("Métricas"),
     },
     {
       name: "reload",
       label: "/reload",
       title: "Reload Resources",
-      desc: "Recarrega extensões, skills e templates de prompt",
+      desc: t("Recarrega extensões, skills e templates de prompt"),
       badge: "Runtime",
     },
     {
@@ -458,13 +459,13 @@ export class OmpComposer extends LitElement {
       label: "/hotkeys",
       title: "Keyboard Shortcuts",
       desc: "Exibe os atalhos de teclado do sistema",
-      badge: "Ajuda",
+      badge: t("Ajuda"),
     },
     {
       name: "help",
       label: "/help",
       title: "Help & Commands",
-      desc: "Mostra todos os comandos e atalhos disponíveis",
+      desc: t("Mostra todos os comandos e atalhos disponíveis"),
       badge: "Docs",
     },
     {
@@ -478,7 +479,7 @@ export class OmpComposer extends LitElement {
       name: "login",
       label: "/login",
       title: "Configure Auth",
-      desc: "Configura chaves de API e autenticação de provedores",
+      desc: t("Configura chaves de API e autenticação de provedores"),
       badge: "Auth",
     },
     {
@@ -492,8 +493,8 @@ export class OmpComposer extends LitElement {
       name: "exit",
       label: "/exit",
       title: "Archive & Exit",
-      desc: "Arquiva a sessão atual e encerra",
-      badge: "Sessão",
+      desc: t("Arquiva a sessão atual e encerra"),
+      badge: t("Sessão"),
     },
   ];
 
@@ -543,10 +544,10 @@ export class OmpComposer extends LitElement {
           cmd.source === "skill"
             ? "Skill"
             : cmd.source === "extension"
-              ? "Extensão"
+              ? t("Extensão")
               : cmd.source === "prompt"
                 ? "Template"
-                : "Comando";
+                : t("Comando");
         items.push({
           name: cmd.name,
           label: `/${cmd.name}`,
@@ -607,18 +608,18 @@ export class OmpComposer extends LitElement {
   private readonly defaultAskOptions: AskOption[] = [
     {
       id: "1",
-      title: "Abordagem rápida",
+      title: t("Abordagem rápida"),
       desc: "Patch direto com menor diff e entrega imediata",
     },
     {
       id: "2",
       title: "Abordagem robusta",
-      desc: "Estruturação modular com validações e tratamento de foco",
+      desc: t("Estruturação modular com validações e tratamento de foco"),
     },
     {
       id: "3",
       title: "Abordagem passo a passo",
-      desc: "Planejamento detalhado em fases com aprovação prévia",
+      desc: t("Planejamento detalhado em fases com aprovação prévia"),
     },
   ];
 
@@ -1503,7 +1504,7 @@ export class OmpComposer extends LitElement {
                   </div>
                   <div class="grow flex flex-col min-w-0">
                     <span class="composer-dropdown-item text-sm font-medium leading-tight ${selected ? "font-semibold" : ""}">${label} <span class="font-mono text-xs text-foreground-500">@${role}</span></span>
-                    <span class="composer-dropdown-desc text-xs font-normal leading-4 mt-0.5 truncate">${name ?? "Não configurado"}</span>
+                    <span class="composer-dropdown-desc text-xs font-normal leading-4 mt-0.5 truncate">${name ?? t("Não configurado")}</span>
                   </div>
                   ${selected ? renderCheckIcon(`size-4 shrink-0 ${color}`) : nothing}
                 </button>
@@ -1524,8 +1525,8 @@ export class OmpComposer extends LitElement {
                 ${renderModelsIcon("size-4")}
               </div>
               <div class="grow flex flex-col min-w-0">
-                <span class="text-sm font-semibold leading-tight">Ver todos os modelos...</span>
-                <span class="text-xs text-foreground-500 font-normal leading-4 mt-0.5">Explorar catálogo completo de modelos e provedores</span>
+                <span class="text-sm font-semibold leading-tight">${t("Ver todos os modelos...")}</span>
+                <span class="text-xs text-foreground-500 font-normal leading-4 mt-0.5">${t("Explorar catálogo completo de modelos e provedores")}</span>
               </div>
               <svg class="size-4 shrink-0 text-foreground-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -2191,8 +2192,8 @@ export class OmpComposer extends LitElement {
 
           <button
             type="button"
-            title="Fechar"
-            aria-label="Fechar pergunta lateral"
+            title="${t("Fechar")}"
+            aria-label="${t("Fechar pergunta lateral")}"
             class="rounded-full text-foreground-600 hover:text-foreground-900 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer text-xs p-1 shrink-0"
             @click=${(e: MouseEvent) => {
               e.stopPropagation();
@@ -2210,7 +2211,7 @@ export class OmpComposer extends LitElement {
               ? html`
               <div class="flex items-center gap-2 py-2 text-foreground-500 text-xs italic">
                 <span class="size-2 rounded-full bg-amber-500 animate-pulse"></span>
-                <span>Pensando com o contexto da sessão…</span>
+                <span>${t("Pensando com o contexto da sessão…")}</span>
               </div>
             `
               : nothing
@@ -2222,7 +2223,7 @@ export class OmpComposer extends LitElement {
           }
           ${
             isError
-              ? html`<div class="p-2 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs">${activeBtw.error || "Falha ao responder pergunta lateral."}</div>`
+              ? html`<div class="p-2 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs">${activeBtw.error || t("Falha ao responder pergunta lateral.")}</div>`
               : nothing
           }
         </div>
@@ -2238,7 +2239,7 @@ export class OmpComposer extends LitElement {
                 @click=${() => this.handleCopyBtw()}
               >
                 ${this.btwCopied ? renderCheckIcon("size-3.5 text-emerald-500") : nothing}
-                <span>${this.btwCopied ? "Copiado!" : "Copiar"}</span>
+                <span>${this.btwCopied ? t("Copiado!") : t("Copiar")}</span>
               </button>
             `
               : nothing
@@ -2253,7 +2254,7 @@ export class OmpComposer extends LitElement {
                 @click=${() => this.handleBranchBtw()}
               >
                 ${renderBranchIcon("size-3.5")}
-                <span>${this.btwBranching ? "Criando branch…" : "Branch para Sessão"}</span>
+                <span>${this.btwBranching ? "Criando branch…" : t("Branch para Sessão")}</span>
               </button>
             `
               : nothing
@@ -2362,7 +2363,7 @@ export class OmpComposer extends LitElement {
     } else if (b === "tarefas" || b === "plan") {
       colorClass =
         "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25";
-    } else if (b === "modelo" || b === "model") {
+    } else if (b === t("modelo") || b === "model") {
       colorClass =
         "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/25";
     } else if (b === "skill") {
@@ -2371,7 +2372,7 @@ export class OmpComposer extends LitElement {
     } else if (b === "workspace") {
       colorClass =
         "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/25";
-    } else if (b === "métricas" || b === "runtime") {
+    } else if (b === t("métricas") || b === "runtime") {
       colorClass =
         "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/25";
     }
@@ -2408,13 +2409,13 @@ export class OmpComposer extends LitElement {
               <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground-700 dark:text-zinc-300 border border-black/8 dark:border-white/15">
                 ${this.activeSlashCommands.length}
               </span>
-              <span class="text-[10px] text-foreground-600 dark:text-zinc-400 font-mono hidden sm:inline">↑↓ Navegar · ↵ Selecionar</span>
+              <span class="text-[10px] text-foreground-600 dark:text-zinc-400 font-mono hidden sm:inline">${t("↑↓ Navegar · ↵ Selecionar")}</span>
             </div>
 
             <button
               type="button"
-              title="Fechar"
-              aria-label="Fechar comandos"
+              title="${t("Fechar")}"
+              aria-label="${t("Fechar comandos")}"
               class="rounded-full text-foreground-500 dark:text-zinc-400 hover:dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer pointer-events-auto text-xs p-1"
               @click=${(e: MouseEvent) => {
                 e.stopPropagation();
@@ -2432,7 +2433,7 @@ export class OmpComposer extends LitElement {
           data-testid="composer-slash-menu"
           class="flex flex-col gap-1.5 max-h-[260px] overflow-y-auto omp-composer-textarea pr-1 scroll-smooth"
           role="listbox"
-          aria-label="Comandos e skills disponíveis"
+          aria-label="${t("Comandos e skills disponíveis")}"
         >
           ${this.activeSlashCommands.map((cmd, idx) => {
             const isSelected = idx === this.selectedSlashIndex;
@@ -2501,7 +2502,7 @@ export class OmpComposer extends LitElement {
                 </div>
                 <div class="flex items-center gap-2 shrink-0 ps-2">
                   ${this.renderCommandBadge(cmd.badge)}
-                  ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">Selecionar</span>`}
+                  ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">${t("Selecionar")}</span>`}
                 </div>
               </button>
             `;
@@ -2523,13 +2524,13 @@ export class OmpComposer extends LitElement {
               <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground-700 dark:text-zinc-300 border border-black/8 dark:border-white/15">
                 ${this.activeFileSuggestions.length}
               </span>
-              <span class="text-[10px] text-foreground-600 dark:text-zinc-400 font-mono hidden sm:inline">↑↓ Navegar · ↵ Selecionar</span>
+              <span class="text-[10px] text-foreground-600 dark:text-zinc-400 font-mono hidden sm:inline">${t("↑↓ Navegar · ↵ Selecionar")}</span>
             </div>
 
             <button
               type="button"
-              title="Fechar"
-              aria-label="Fechar arquivos"
+              title="${t("Fechar")}"
+              aria-label="${t("Fechar arquivos")}"
               class="rounded-full text-foreground-500 dark:text-zinc-400 hover:dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer pointer-events-auto text-xs p-1"
               @click=${(e: MouseEvent) => {
                 e.stopPropagation();
@@ -2591,13 +2592,13 @@ export class OmpComposer extends LitElement {
                         ? "text-foreground-800 dark:text-zinc-300 font-medium"
                         : "text-foreground-500 dark:text-zinc-400"
                     }">
-                      ${isDir ? "Diretório" : "Arquivo"}
+                      ${isDir ? t("Diretório") : t("Arquivo")}
                     </span>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0 ps-2">
                   ${this.renderFileBadge(file.kind)}
-                  ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">Selecionar</span>`}
+                  ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">${t("Selecionar")}</span>`}
                 </div>
               </button>
             `;
@@ -2648,7 +2649,7 @@ export class OmpComposer extends LitElement {
             <div class="text-sm font-bold text-foreground-900 leading-snug flex items-center gap-2 flex-wrap">
               ${this.askMode === "machines" ? renderServerIcon("size-4 text-foreground-700") : this.askMode === "projects" ? renderFolderIcon("size-4 text-foreground-700") : nothing}
               <span>
-                ${this.askMode === "machines" ? "Selecione a máquina para esta sessão" : this.askMode === "projects" ? "Selecione o projeto para esta sessão" : this.askTitle}
+                ${this.askMode === "machines" ? t("Selecione a máquina para esta sessão") : this.askMode === "projects" ? t("Selecione o projeto para esta sessão") : this.askTitle}
               </span>
               ${
                 this.askMode === "machines"
@@ -2668,15 +2669,15 @@ export class OmpComposer extends LitElement {
               ${
                 this.pendingAsk?.questions[0]?.multi &&
                 this.askMode === "options"
-                  ? html`<span class="text-[10px] px-2 py-0.5 rounded-full font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400">Múltipla escolha</span>`
+                  ? html`<span class="text-[10px] px-2 py-0.5 rounded-full font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400">${t("Múltipla escolha")}</span>`
                   : nothing
               }
             </div>
 
             <button
               type="button"
-              title="Fechar"
-              aria-label="Fechar opções"
+              title="${t("Fechar")}"
+              aria-label="${t("Fechar opções")}"
               class="rounded-full text-foreground-600 hover:text-foreground-900 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer pointer-events-auto text-xs p-1"
               @click=${(e: MouseEvent) => {
                 e.stopPropagation();
@@ -2725,7 +2726,7 @@ export class OmpComposer extends LitElement {
           this.askMode === "machines"
             ? html`
             <!-- Lista de Máquinas Estilo Ask Tool -->
-            <div class="flex flex-col gap-1.5" role="radiogroup" aria-label="Máquinas disponíveis">
+            <div class="flex flex-col gap-1.5" role="radiogroup" aria-label="${t("Máquinas disponíveis")}">
               ${(
                 this.machines.length > 0 ? this.machines : this.defaultMachines
               ).map((m, idx) => {
@@ -2793,7 +2794,7 @@ export class OmpComposer extends LitElement {
                       `
                           : nothing
                       }
-                      ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">Selecionar</span>`}
+                      ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">${t("Selecionar")}</span>`}
                     </div>
                   </button>
                 `;
@@ -2808,7 +2809,7 @@ export class OmpComposer extends LitElement {
                 }}
               >
                 ${renderPlusIcon("size-3.5")}
-                <span>Adicionar Máquina</span>
+                <span>${t("Adicionar Máquina")}</span>
               </button>
             </div>
           `
@@ -2851,7 +2852,7 @@ export class OmpComposer extends LitElement {
                       </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0 ps-2">
-                      ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">Selecionar</span>`}
+                      ${isSelected ? renderCheckIcon("size-4 text-blue-600 dark:text-blue-400") : html`<span class="text-xs font-semibold text-foreground-400 opacity-0 group-hover:opacity-100 transition-opacity">${t("Selecionar")}</span>`}
                     </div>
                   </button>
                 `;
@@ -2860,7 +2861,7 @@ export class OmpComposer extends LitElement {
           `
               : html`
             <!-- Lista de Opções Tradicionais Ask Tool -->
-            <div class="flex flex-col gap-1.5" role="radiogroup" aria-label="Opções do OMP">
+            <div class="flex flex-col gap-1.5" role="radiogroup" aria-label="${t("Opções do OMP")}">
               ${optionsToUse.map((opt, idx) => {
                 const isSelected = this.selectedAskOption === opt.id;
                 return html`
@@ -2965,7 +2966,7 @@ export class OmpComposer extends LitElement {
               <button
                 type="button"
                 aria-label="Remover anexo ${att.name}"
-                title="Remover anexo"
+                title="${t("Remover anexo")}"
                 class="absolute -top-1.5 -right-1.5 size-6 rounded-full bg-black/10 dark:bg-white/20 hover:bg-red-500 hover:text-white dark:hover:bg-red-500 text-foreground-600 flex items-center justify-center transition-colors cursor-pointer shadow-xs"
                 @click=${(e: Event) => {
                   e.stopPropagation();
@@ -3140,15 +3141,13 @@ export class OmpComposer extends LitElement {
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold border border-amber-500/20 animate-in fade-in select-none">
                           ${renderLightbulbIcon("size-3.5")}
                           <span>Side Question (/btw)</span>
-                          <span class="text-[11px] opacity-75 font-normal">· Efêmero, não polui o histórico</span>
+                          <span class="text-[11px] opacity-75 font-normal">${t("· Efêmero, não polui o histórico")}</span>
                         </div>
                         <button
                           type="button"
                           class="text-xs text-foreground-500 hover:text-foreground-800 transition-colors cursor-pointer"
                           @click=${() => this.clearBtwMode()}
-                        >
-                          Cancelar
-                        </button>
+                        >${t("\n                          Cancelar\n                        ")}</button>
                       </div>
                     `
                       : nothing
@@ -3166,9 +3165,7 @@ export class OmpComposer extends LitElement {
                           type="button"
                           class="text-xs text-foreground-500 hover:text-foreground-800 transition-colors cursor-pointer"
                           @click=${() => this.clearShellMode()}
-                        >
-                          Cancelar
-                        </button>
+                        >${t("\n                          Cancelar\n                        ")}</button>
                       </div>
                     `
                       : nothing
@@ -3261,7 +3258,7 @@ export class OmpComposer extends LitElement {
                             data-testid="composer-machine-pill"
                             title="Selecionar máquina ativa: ${currentMachine.name}"
                             type="button"
-                            aria-label="Selecionar máquina"
+                            aria-label="${t("Selecionar máquina")}"
                             class="relative flex items-center text-foreground-800 fill-foreground-800 bg-transparent safe-hover:bg-black/5 active:bg-black/3 dark:safe-hover:bg-white/8 dark:active:bg-white/5 text-xs justify-center min-h-9 px-2.5 py-1 rounded-2xl gap-1.5 select-none font-semibold border border-black/8 dark:border-white/10 transition-colors cursor-pointer pointer-events-auto ${
                               this.isAskOpen && this.askMode === "machines"
                                 ? "!bg-blue-500/10 !text-blue-600 dark:!text-blue-400 !border-blue-500/30"

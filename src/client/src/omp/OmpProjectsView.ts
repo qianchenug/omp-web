@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { LitElement, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
@@ -36,28 +37,28 @@ export class OmpProjectsView extends LitElement {
       id: "proj-1",
       name: "omp-web",
       path: "~/code/omp-web",
-      description: "Frontend & Client Engine do Oh My Pi com interface acrílica e suporte a subagentes",
+      description: t("Frontend & Client Engine do Oh My Pi com interface acrílica e suporte a subagentes"),
       image: "/static/omplabs/omp-appearance-cover-image-small--2.jpg",
     },
     {
       id: "proj-2",
       name: "oh-my-pi",
       path: "~/code/oh-my-pi",
-      description: "Core harness, execução de subagentes paralelos e orquestração de runtime",
+      description: t("Core harness, execução de subagentes paralelos e orquestração de runtime"),
       image: "/static/omplabs/omp-gaming-cover-image-small.jpg",
     },
     {
       id: "proj-3",
       name: "api-backend",
       path: "~/code/api-backend",
-      description: "Servidor REST, conexões WebSocket, gestão de autenticação e workers assíncronos",
+      description: t("Servidor REST, conexões WebSocket, gestão de autenticação e workers assíncronos"),
       image: "/static/omplabs/omp-vision-cover-image-small.jpg",
     },
     {
       id: "proj-4",
       name: "ai-memory",
       path: "~/code/ai-memory",
-      description: "Mecanismo persistente de memória de longo prazo e continuidade entre sessões",
+      description: t("Mecanismo persistente de memória de longo prazo e continuidade entre sessões"),
       image: "/static/omplabs/audio-expression-cover-image-small.jpg",
     },
   ];
@@ -126,12 +127,8 @@ export class OmpProjectsView extends LitElement {
             <!-- Page Header -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
-                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground-900 font-sans">
-                  Seus Projetos
-                </h1>
-                <p class="text-sm text-foreground-600 mt-1 max-w-xl">
-                  Selecione um projeto para abrir uma sessão no chat ou personalize a imagem de capa de cada repositório.
-                </p>
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground-900 font-sans">${t("\n                  Seus Projetos\n                ")}</h1>
+                <p class="text-sm text-foreground-600 mt-1 max-w-xl">${t("\n                  Selecione um projeto para abrir uma sessão no chat ou personalize a imagem de capa de cada repositório.\n                ")}</p>
               </div>
 
               <button
@@ -173,8 +170,8 @@ export class OmpProjectsView extends LitElement {
                       <!-- 3-Dots Action Button on Right Side with Generous Margin -->
                       <button
                         type="button"
-                        title="Opções do projeto"
-                        aria-label="Opções do projeto"
+                        title="${t("Opções do projeto")}"
+                        aria-label="${t("Opções do projeto")}"
                         class="absolute flex items-center justify-center size-8 rounded-xl bg-black/60 hover:bg-black/85 backdrop-blur-md text-white shadow-md cursor-pointer transition-all duration-200 ${
                           isMenuOpen ? "opacity-100 scale-105" : "opacity-0 group-hover:opacity-100 hover:scale-105"
                         } z-20 select-none"
@@ -230,7 +227,7 @@ export class OmpProjectsView extends LitElement {
                                 <span style="color: #ef4444; display: flex;">
                                   ${renderTrashIcon("size-4")}
                                 </span>
-                                <span style="color: #ef4444;">Excluir</span>
+                                <span style="color: #ef4444;">${t("Excluir")}</span>
                               </button>
                             </div>
                           `
@@ -275,7 +272,7 @@ export class OmpProjectsView extends LitElement {
                         <button
                           type="button"
                           class="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium text-foreground-500 hover:text-foreground-900 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-                          title="Iniciar nova sessão neste projeto"
+                          title="${t("Iniciar nova sessão neste projeto")}"
                           @click=${(e: Event) => {
             e.stopPropagation();
             this.dispatchEvent(new CustomEvent("start-new-session", { detail: { projectId: project.id }, bubbles: true, composed: true }));
@@ -304,10 +301,8 @@ export class OmpProjectsView extends LitElement {
                 <div class="size-12 rounded-2xl bg-black/5 dark:bg-white/10 flex items-center justify-center text-foreground-700 group-hover:bg-[var(--primary)] group-hover:text-white transition-all mb-3">
                   ${renderPlusIcon("size-6")}
                 </div>
-                <span class="text-base font-bold text-foreground-900">Registrar Repositório</span>
-                <p class="text-xs text-foreground-500 mt-1 max-w-[200px]">
-                  Adicione um diretório local ou clone para começar a programar
-                </p>
+                <span class="text-base font-bold text-foreground-900">${t("Registrar Repositório")}</span>
+                <p class="text-xs text-foreground-500 mt-1 max-w-[200px]">${t("\n                  Adicione um diretório local ou clone para começar a programar\n                ")}</p>
               </div>
             </div>
 
