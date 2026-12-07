@@ -577,7 +577,10 @@ export function createSecurityMiddleware(options: SecurityMiddlewareOptions = {}
         || path === "/api/omp-web/setup"
         || path.startsWith("/omp-web-plugins/")
         || path.startsWith("/assets/")
-        || /\.(js|mjs|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|map|json)$/i.test(path);
+        || /\.(js|mjs|css|png|jpg|jpeg|gif|webp|avif|svg|ico|woff|woff2|ttf|eot|map|json|webmanifest)$/i.test(path)
+        // manifest 由浏览器以「无凭据」方式抓取（Sec-Fetch-Dest: manifest 不带 cookie），
+        // 必须免鉴权，否则 PWA 清单永远 401。
+        || path === "/manifest.webmanifest";
       if (!isExempt) {
         const hasUserConfig = options.authUsername !== undefined || options.authPasswordHash !== undefined;
         const authUsername = typeof options.authUsername === "function"
