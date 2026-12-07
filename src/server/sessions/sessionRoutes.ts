@@ -1,5 +1,6 @@
 import type { Hono } from "hono";
 import type { UpgradeWebSocket } from "hono/ws";
+import { homedir } from "node:os";
 import type { SessionBulkMutationRequest, SessionBulkMutationRef, SessionCleanupRequest, AskDialogResult, SavePromptAttachmentsResponse } from "../../shared/apiTypes.js";
 import { normalizeRequestCwd } from "../workingDirectory.js";
 import type { SessionEventHub } from "../realtime/sessionEventHub.js";
@@ -35,13 +36,17 @@ export function registerSessionRoutes(
   });
 
   app.get(`${prefix}/sessions/models`, async (c) => {
-    const cwd = c.req.query("cwd");
-    if (cwd === undefined || cwd === "") return c.json({ error: "cwd query parameter is required" }, 400);
-    try {
-      return c.json(await sessions.roleModelsForCwd(normalizeRequestCwd(cwd)));
-    } catch (error) {
-      return c.json({ error: errorMessage(error) }, 400);
-    }
+   const raw = c.req.query("cwd");
+   // 无项目上下文时前端发送 cwd="."：语义是「主目录工作区」。这里显式替换为
+   // 用户主目录，而不是在 normalizeRequestCwd 里静默解析（保持 workingDirectory
+   // 的边界约定：相对路径拒绝，绝不解析到 daemon 自身 cwd）。
+   const cwd = !raw || raw === "." || raw === "./" ? homedir() : raw;
+   if (cwd === "") return c.json({ error: "cwd query parameter is required" }, 400);
+   try {
+    return c.json(await sessions.roleModelsForCwd(normalizeRequestCwd(cwd)));
+   } catch (error) {
+    return c.json({ error: errorMessage(error) }, 400);
+   }
   });
 
   app.get(`${prefix}/sessions`, async (c) => {
