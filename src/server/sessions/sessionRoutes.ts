@@ -64,6 +64,8 @@ export function registerSessionRoutes(
       const body = requireRecord(await c.req.json().catch(() => undefined));
       return c.json(await sessions.start(normalizeRequestCwd(requireString(body, "cwd"))));
     } catch (error) {
+      // 创建会话失败时把堆栈打到 daemon 日志，否则前端只看到一句 runtime 消息无从下手
+      console.error("[sessions.create] failed:", error);
       return c.json({ error: errorMessage(error) }, 400);
     }
   });

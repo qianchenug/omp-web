@@ -238,12 +238,18 @@ export function createDefaultRuntimeFactory(authStorage: AuthStorage, modelRegis
    if (scheduleSchedulerRef.scheduler === undefined) throw new Error("Schedule scheduler uninitialized");
    return scheduleSchedulerRef.scheduler;
   };
+  // SDK 19 用 `"__isToolDefinition" in tool` 判定对象是否已是 ToolDefinition；
+  // 缺这个字符串标记时 SDK 会按 CustomTool 转换，生成的 definition 多出 loadMode
+  // 键，而 RegisteredToolAdapter 的 loadMode 字段在 Bun 转译后并不存在，于是
+  // applyToolProxy 定义了只读 getter，随后的赋值抛 readonly property 错误。
+  const markToolDefinition = <T extends object>(definition: T): T =>
+   ({ ...definition, __isToolDefinition: true }) as T;
   const customTools = [
    createSchedulePromptToolDefinition(sessionId, scheduleStorage, scheduleScheduler),
    createOmpWebEditToolDefinition(cwd),
    ...(spawn === undefined ? [] : [createSpawnSessionToolDefinition(cwd, { spawn })]),
    ...(subsessions === undefined ? [] : createSubsessionToolDefinitions(cwd, subsessions)),
-  ];
+  ].map(markToolDefinition);
   const result = await createAgentSession({
    cwd,
    agentDir,
