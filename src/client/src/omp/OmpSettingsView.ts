@@ -665,7 +665,7 @@ export class OmpSettingsView extends LitElement {
               >
                 <div class="flex items-center justify-between w-full">
                   <span class="text-sm font-bold text-foreground-900">${lang.label}</span>
-                  ${uiLang() === lang.id ? html`<span class="text-emerald-500 font-bold">${t("✓ Ativo")}</span>` : nothing}
+                  ${uiLang() === lang.id ? html`<span class="text-emerald-500 font-bold">${t("Selecionado")}</span>` : nothing}
                 </div>
               </button>
             `)}

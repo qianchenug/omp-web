@@ -3,6 +3,7 @@ import { customElement, property } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import katexStyles from "katex/dist/katex.min.css?inline";
 import { toSafeMarkdownHtml } from "../formatting/markdown";
+import { t } from "../i18n.js";
 import { openDiagramLightbox } from "../components/diagramLightbox";
 
 function ensureKatexStyles(): void {
@@ -100,8 +101,8 @@ export class OmpMarkdown extends LitElement {
       const downloadButton = document.createElement("button");
       downloadButton.type = "button";
       downloadButton.className = "download-button gem-button gem-icon-button code-download-button";
-      downloadButton.title = "Baixar código";
-      downloadButton.setAttribute("aria-label", "Baixar código");
+      downloadButton.title = t("Baixar código");
+      downloadButton.setAttribute("aria-label", t("Baixar código"));
       downloadButton.innerHTML = `
         <svg class="code-download-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
@@ -113,8 +114,8 @@ export class OmpMarkdown extends LitElement {
       const copyButton = document.createElement("button");
       copyButton.type = "button";
       copyButton.className = "copy-button gem-button gem-icon-button code-copy-button";
-      copyButton.title = "Copiar o código";
-      copyButton.setAttribute("aria-label", "Copiar o código");
+      copyButton.title = t("Copiar o código");
+      copyButton.setAttribute("aria-label", t("Copiar o código"));
       copyButton.setAttribute("data-test-id", "gem-copy-button");
       copyButton.innerHTML = `
         <svg class="code-copy-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -280,8 +281,8 @@ export class OmpMarkdown extends LitElement {
         if (submitBtn) {
           submitBtn.textContent =
             labels.length > 1
-              ? `Enviar seleção (${labels.length})`
-              : "Enviar seleção";
+              ? `${t("Enviar seleção")} (${labels.length})`
+              : t("Enviar seleção");
         }
 
         if (labels.length > 0) {
@@ -525,12 +526,12 @@ export class OmpMarkdown extends LitElement {
     button.setAttribute(
       "aria-label",
       state === "copied"
-        ? "Copiado!"
+        ? t("Copiado!")
         : state === "failed"
-          ? "Falha ao copiar"
-          : "Copiar o código"
+          ? t("Falha ao copiar")
+          : t("Copiar o código")
     );
-    button.title = state === "copied" ? "Copiado!" : "Copiar o código";
+    button.title = state === "copied" ? t("Copiado!") : t("Copiar o código");
     const icon = button.querySelector<SVGElement>(".code-copy-icon");
 
     if (state === "copied") {

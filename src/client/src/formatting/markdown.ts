@@ -2,6 +2,7 @@ import { marked, type MarkedExtension, type Tokens } from "marked";
 import katex from "katex";
 import { renderMermaidAsciiSafe } from "@oh-my-pi/pi-utils/mermaid-ascii";
 import { highlightCodeBlock } from "./syntaxHighlight";
+import { t } from "../i18n.js";
 
 const BOX_CHARS_REGEX = /[─│┌┐└┘├┤┬┴┼═║╔╗╚╝╠╣╦╩╬╭╮╰╯▼▲▶◀►◄]/;
 const VIDEO_EXT_REGEX = /\.(mp4|webm|ogg|ogv|mov|m4v|mkv)(?:[?#]|$)/i;
@@ -138,10 +139,10 @@ renderer.code = ({ text, lang }: { text: string; lang?: string }): string => {
     `<div class="code-block-decoration header-formatted code-block-header gds-emphasized-body-m">` +
     `<span class="code-block-lang">${displayLang}</span>` +
     `<div class="buttons">` +
-    `<button type="button" class="download-button gem-button gem-icon-button code-download-button" title="Baixar código" aria-label="Baixar código">` +
+    `<button type="button" class="download-button gem-button gem-icon-button code-download-button" title="${t("Baixar código")}" aria-label="${t("Baixar código")}">` +
     `<svg class="code-download-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="8" x2="12" y2="16"/></svg>` +
     `</button>` +
-    `<button type="button" class="copy-button gem-button gem-icon-button code-copy-button" title="Copiar o código" aria-label="Copiar o código" data-test-id="gem-copy-button">` +
+    `<button type="button" class="copy-button gem-button gem-icon-button code-copy-button" title="${t("Copiar o código")}" aria-label="${t("Copiar o código")}" data-test-id="gem-copy-button">` +
     `<svg class="code-copy-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>` +
     `</button>` +
     `</div>` +
@@ -443,11 +444,11 @@ function expandCustomUiTags(text: string): string {
               : " ui-badge-neutral";
             const defaultTitle = isChecklist
               ? isInteractive
-                ? "Selecione as opções desejadas"
-                : "Tarefas concluídas"
+                ? t("Selecione as opções desejadas")
+                : t("Tarefas concluídas")
               : isSingle
-                ? "Escolha uma opção"
-                : "Selecione as opções";
+                ? t("Escolha uma opção")
+                : t("Selecione as opções");
             const badgeHtml = badge
               ? `<span class="ui-badge${colorClass}">${badge}</span>`
               : "";
@@ -487,7 +488,7 @@ function expandCustomUiTags(text: string): string {
               .join("");
 
             const actionsHtml = isInteractive
-              ? `<div class="ui-options-actions"><button type="button" class="ui-options-btn ui-options-submit-btn primary" title="Enviar seleção diretamente para o assistente"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg><span>Enviar</span></button></div>`
+              ? `<div class="ui-options-actions"><button type="button" class="ui-options-btn ui-options-submit-btn primary" title="${t("Enviar seleção diretamente para o assistente")}"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg><span>${t("Enviar")}</span></button></div>`
               : "";
 
             return (

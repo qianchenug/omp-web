@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 export interface UiColorsConfig {
   hue: number;
   chroma: number;
@@ -19,14 +20,14 @@ export const DEFAULT_UI_COLORS: UiColorsConfig = {
 };
 
 export const UI_COLOR_PRESETS: UiColorPreset[] = [
-  { id: "default", name: "UI Colors", hue: 264, chroma: 0.05, description: "Equilíbrio padrão do template UI Colors" },
-  { id: "copilot", name: "Copilot Slate", hue: 260, chroma: 0.015, description: "Sóbrio e minimalista" },
-  { id: "cocoa", name: "Warm Cocoa", hue: 56, chroma: 0.03, description: "Tons quentes de pedra e café" },
-  { id: "ocean", name: "Ocean Sky", hue: 220, chroma: 0.08, description: "Azul tecnológico e límpido" },
-  { id: "emerald", name: "Emerald", hue: 155, chroma: 0.06, description: "Verde esmeralda equilibrado" },
-  { id: "amber", name: "Amber Gold", hue: 45, chroma: 0.08, description: "Dourado aconchegante" },
-  { id: "rose", name: "Crimson Rose", hue: 350, chroma: 0.07, description: "Rosa magenta moderno" },
-  { id: "neutral", name: "Monocromático", hue: 260, chroma: 0.0, description: "Neutro puro sem saturação" },
+  { id: "default", name: "UI Colors", hue: 264, chroma: 0.05, description: t("Equilíbrio padrão do template UI Colors") },
+  { id: "copilot", name: "Copilot Slate", hue: 260, chroma: 0.015, description: t("Sóbrio e minimalista") },
+  { id: "cocoa", name: "Warm Cocoa", hue: 56, chroma: 0.03, description: t("Tons quentes de pedra e café") },
+  { id: "ocean", name: "Ocean Sky", hue: 220, chroma: 0.08, description: t("Azul tecnológico e límpido") },
+  { id: "emerald", name: "Emerald", hue: 155, chroma: 0.06, description: t("Verde esmeralda equilibrado") },
+  { id: "amber", name: "Amber Gold", hue: 45, chroma: 0.08, description: t("Dourado aconchegante") },
+  { id: "rose", name: "Crimson Rose", hue: 350, chroma: 0.07, description: t("Rosa magenta moderno") },
+  { id: "neutral", name: t("Monocromático"), hue: 260, chroma: 0.0, description: t("Neutro puro sem saturação") },
 ];
 
 export const UI_COLORS_STORAGE_KEY = "omp-web:ui-colors";
