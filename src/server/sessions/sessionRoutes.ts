@@ -417,11 +417,18 @@ function parseBulkMutationRef(value: unknown): SessionBulkMutationRef {
   const cwd = record["cwd"];
   if (cwd === undefined || cwd === "") return { id };
   if (typeof cwd !== "string") throw new Error("cwd field must be a string");
-  return { id, cwd: normalizeRequestCwd(cwd) };
+  return { id, cwd: normalizeRequestCwd(normalizeLookupCwd(cwd) ?? cwd) };
+}
+
+/** 前端在无项目上下文时发送 cwd="."，语义为「主目录工作区」；与角色模型路由保持一致。 */
+function normalizeLookupCwd(cwd: string): string | undefined {
+  if (cwd === "." || cwd === "./") return homedir();
+  return cwd;
 }
 
 function sessionLookupFromQuery(id: string, cwd: string | undefined): SessionLookup {
-  return cwd === undefined || cwd === "" ? id : { id, cwd: normalizeRequestCwd(cwd) };
+  if (cwd === undefined || cwd === "") return id;
+  return { id, cwd: normalizeRequestCwd(normalizeLookupCwd(cwd) ?? cwd) };
 }
 
 function sessionLookupFromBody(id: string, body: Record<string, unknown>): SessionLookup {

@@ -980,6 +980,13 @@ export class OmpApp extends LitElement {
             void this.loadProjectWorkspacesAndSessions(p.id);
           }
         }
+      } else {
+        // 没有任何真实项目时，清掉 URL 里可能残留的占位 project/session id，
+        // 否则模型/消息会去请求不存在的 sess-1 而 404。
+        if (this.selectedProjectId || this.selectedSessionId) {
+          this.selectedProjectId = "";
+          this.selectedSessionId = "";
+        }
       }
     } catch (err) {
       console.warn("[OMP] Could not load projects from API:", err);
@@ -1715,7 +1722,7 @@ export class OmpApp extends LitElement {
 
     try {
       const sessionRef = { id: targetSessionId || "", cwd: effectiveCwd };
-      const [modelsRes, statusRes] = await Promise.all([
+      const [initialModelsRes, statusRes] = await Promise.all([
         (targetSessionId
           ? sessionsApi.models(sessionRef, this.currentMachineId)
           : sessionsApi.roleModels(effectiveCwd, this.currentMachineId)
@@ -1724,6 +1731,16 @@ export class OmpApp extends LitElement {
           ? sessionsApi.status(sessionRef, this.currentMachineId).catch(() => undefined)
           : undefined,
       ]);
+
+      let modelsRes = initialModelsRes;
+      // 会话级接口失败（例如 URL 里残留了不存在的 session id）时回退到工作区角色模型，
+      // 保证模型注册表任何时候都能列出来。
+      if (!Array.isArray(modelsRes?.models) || modelsRes.models.length === 0) {
+        const fallback = await sessionsApi
+          .roleModels(effectiveCwd, this.currentMachineId)
+          .catch(() => undefined);
+        if (fallback) modelsRes = fallback;
+      }
 
       if (Array.isArray(modelsRes?.models) && modelsRes.models.length > 0) {
         this.availableModels = modelsRes.models;
