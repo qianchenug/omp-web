@@ -214,7 +214,7 @@ export class OmpComposer extends LitElement {
     t("Qual abordagem você prefere para esta tarefa?");
   @property({ attribute: false }) askOptions: AskOption[] = [];
   @property({ attribute: false }) projects: ComposerProject[] = [];
-  @property({ type: String }) selectedProjectId = "proj-1";
+  @property({ type: String }) selectedProjectId = "";
   @property({ type: String }) sessionId?: string;
   @property({ type: String }) cwd?: string;
   @property({ type: String }) machineId = "local";
@@ -577,33 +577,6 @@ export class OmpComposer extends LitElement {
   @state() private activeMenu: "create" | "model" | null = null;
   @state() private menuPosition = { left: 0, bottom: 0 };
   @state() private selectedAskOption: string | null = null;
-
-  private readonly defaultProjects: ComposerProject[] = [
-    {
-      id: "proj-1",
-      name: "omp-web",
-      path: "~/code/omp-web",
-      image: "/static/omplabs/omp-appearance-cover-image-small--2.jpg",
-    },
-    {
-      id: "proj-2",
-      name: "oh-my-pi",
-      path: "~/code/oh-my-pi",
-      image: "/static/omplabs/omp-gaming-cover-image-small.jpg",
-    },
-    {
-      id: "proj-3",
-      name: "api-backend",
-      path: "~/code/api-backend",
-      image: "/static/omplabs/omp-vision-cover-image-small.jpg",
-    },
-    {
-      id: "proj-4",
-      name: "ai-memory",
-      path: "~/code/ai-memory",
-      image: "/static/omplabs/audio-expression-cover-image-small.jpg",
-    },
-  ];
 
   private readonly defaultAskOptions: AskOption[] = [
     {
@@ -2633,8 +2606,8 @@ export class OmpComposer extends LitElement {
   }
 
   private renderAskToolContent() {
-    const projectsList =
-      this.projects.length > 0 ? this.projects : this.defaultProjects;
+    // 只用真实项目数据（无项目时不显示 ~/code/* 占位）
+    const projectsList = this.projects;
     const currentProject =
       projectsList.find((p) => p.id === this.selectedProjectId) ??
       projectsList[0];

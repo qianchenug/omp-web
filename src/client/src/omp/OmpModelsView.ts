@@ -175,7 +175,7 @@ export class OmpModelsView extends LitElement {
     return html`
       <section class="flex flex-col gap-3" aria-label="${t("Modelos por papel")}">
         <div class="flex items-center justify-between gap-3 flex-wrap">
-          <h2 class="text-sm font-semibold text-foreground-900">Em uso</h2>
+          <h2 class="text-sm font-semibold text-foreground-900">${t("Em uso")}</h2>
           <div class="flex items-center gap-2">
             <span class="text-xs text-foreground-600">${t("Raciocínio")}</span>
             <div class="flex items-center gap-0.5 p-0.5 rounded-xl bg-black/5 dark:bg-white/5" role="group" aria-label="${t("Nível de raciocínio")}">
@@ -332,7 +332,7 @@ export class OmpModelsView extends LitElement {
         @click=${() => { if (this.activeRoleMenuModelKey) this.activeRoleMenuModelKey = null; }}
       >
         <header class="flex items-center justify-between gap-3 flex-wrap">
-          <p class="text-sm text-foreground-600">${this.models.length} modelos disponíveis</p>
+          <p class="text-sm text-foreground-600">${this.models.length} ${t("modelos disponíveis")}</p>
           ${this.feedbackMessage
             ? html`
                 <div class="flex items-center gap-2 px-3 h-8 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold" role="status">

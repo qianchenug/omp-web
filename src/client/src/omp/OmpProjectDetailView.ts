@@ -23,7 +23,7 @@ export interface ProjectBranch {
 
 @customElement("omp-project-detail-view")
 export class OmpProjectDetailView extends LitElement {
-  @property({ type: String }) projectId = "proj-1";
+  @property({ type: String }) projectId = "";
   @property({ attribute: false }) project?: ProjectCardData;
   @property({ attribute: false }) projects: ProjectCardData[] = [];
   @property({ attribute: false }) sessions: SidebarSession[] = [];
@@ -525,7 +525,7 @@ export class OmpProjectDetailView extends LitElement {
               .isWorking=${this.isWorking}
               .projects=${this.projects}
               .selectedProjectId=${this.projectId}
-              .placeholder=${`Enviar mensagem no contexto de ${currentProject.name} (${this.activeBranch})...`}
+              .placeholder=${`${t("Enviar mensagem no contexto de")} ${currentProject.name} (${this.activeBranch})…`}
               @project-select=${(e: CustomEvent<{ projectId: string }>) => {
         this.projectId = e.detail.projectId;
         this.dispatchEvent(

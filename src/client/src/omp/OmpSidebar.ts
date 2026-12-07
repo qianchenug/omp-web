@@ -48,7 +48,7 @@ export class OmpSidebar extends LitElement {
   @property({ type: String }) activeTab = "new-chat";
   @property({ type: Boolean }) isOpen = true;
   @property({ attribute: false }) projects: SidebarProject[] = [];
-  @property({ type: String }) selectedProjectId = "proj-1";
+  @property({ type: String }) selectedProjectId = "";
   @property({ attribute: false }) sessions: SidebarSession[] = [];
   @property({ type: String }) selectedSessionId = "sess-1";
   @property({ attribute: false }) machines: Machine[] = [];
@@ -162,13 +162,13 @@ export class OmpSidebar extends LitElement {
 
   private readonly primaryNav: NavItem[] = [
     { id: "terminal", label: t("Terminal") },
-    { id: "files", label: "Files" },
-    { id: "projects", label: "Projects" },
-    { id: "models", label: "Models" },
-    { id: "usage", label: "Usage & Metrics" },
-    { id: "schedules", label: "Schedules" },
-    { id: "settings", label: "Settings" },
-    { id: "library", label: "Library" },
+    { id: "files", label: t("Files") },
+    { id: "projects", label: t("Projects") },
+    { id: "models", label: t("Models") },
+    { id: "usage", label: t("Usage & Metrics") },
+    { id: "schedules", label: t("Schedules") },
+    { id: "settings", label: t("Settings") },
+    { id: "library", label: t("Library") },
   ];
 
   private isDevMode(): boolean {
@@ -197,40 +197,6 @@ export class OmpSidebar extends LitElement {
       }),
     );
   }
-
-  private readonly defaultProjects: SidebarProject[] = [
-    { id: "proj-1", name: "omp-web", path: "~/code/omp-web" },
-    { id: "proj-2", name: "oh-my-pi", path: "~/code/oh-my-pi" },
-    { id: "proj-3", name: "api-backend", path: "~/code/api-backend" },
-    { id: "proj-4", name: "ai-memory", path: "~/code/ai-memory" },
-  ];
-
-  private readonly defaultSessions: SidebarSession[] = [
-    {
-      id: "sess-1",
-      title: t("Refatorar sidebar e projetos"),
-      projectId: "proj-1",
-    },
-    { id: "sess-2", title: "Ajustar streaming de tokens", projectId: "proj-1" },
-    {
-      id: "sess-3",
-      title: "Sessiond architecture",
-      projectId: "proj-1",
-      isLoggedOut: true,
-    },
-    {
-      id: "sess-4",
-      title: "Model and key configurations",
-      projectId: "proj-1",
-      isLoggedOut: true,
-    },
-    {
-      id: "sess-5",
-      title: "Setup inicial do backend",
-      projectId: "proj-2",
-      isLoggedOut: true,
-    },
-  ];
 
   private handleSelect(tabId: string) {
     this.dispatchEvent(
@@ -344,12 +310,11 @@ export class OmpSidebar extends LitElement {
   }
 
   override render() {
-    const projectsList =
-      this.projects.length > 0 ? this.projects : this.defaultProjects;
+    // 只渲染真实数据：没有注册项目时保持空态，不再用 ~/code/* 占位项目误导用户
+    const projectsList = this.projects;
     const currentProjectId =
       this.selectedProjectId || (projectsList[0]?.id ?? "");
-    const allSessions =
-      this.sessions.length > 0 ? this.sessions : this.defaultSessions;
+    const allSessions = this.sessions;
 
     return html`
       <aside
@@ -428,7 +393,7 @@ export class OmpSidebar extends LitElement {
                     >
                       <div class="flex items-center gap-2">
                         ${isExpanded ? renderChevronUpIcon("size-3.5 text-foreground-500") : renderChevronDownIcon("size-3.5 text-foreground-500")}
-                        <span>${isExpanded ? "Show less" : "Show more"}</span>
+                        <span>${isExpanded ? t("Show less") : t("Show more")}</span>
                       </div>
                       <span class="text-[10px] font-mono opacity-70 px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10">
                         ${isExpanded ? allNav.length : "+" + (allNav.length - this.navLimit)}

@@ -21,7 +21,7 @@ export interface ProjectCardData {
 @customElement("omp-projects-view")
 export class OmpProjectsView extends LitElement {
   @property({ attribute: false }) projects: ProjectCardData[] = [];
-  @property({ type: String }) selectedProjectId = "proj-1";
+  @property({ type: String }) selectedProjectId = "";
   @property({ type: Boolean }) isWorking = false;
 
   @state() private customImages: Record<string, string> = {};
@@ -31,37 +31,6 @@ export class OmpProjectsView extends LitElement {
   protected override createRenderRoot() {
     return this;
   }
-
-  private readonly defaultProjects: ProjectCardData[] = [
-    {
-      id: "proj-1",
-      name: "omp-web",
-      path: "~/code/omp-web",
-      description: t("Frontend & Client Engine do Oh My Pi com interface acrílica e suporte a subagentes"),
-      image: "/static/omplabs/omp-appearance-cover-image-small--2.jpg",
-    },
-    {
-      id: "proj-2",
-      name: "oh-my-pi",
-      path: "~/code/oh-my-pi",
-      description: t("Core harness, execução de subagentes paralelos e orquestração de runtime"),
-      image: "/static/omplabs/omp-gaming-cover-image-small.jpg",
-    },
-    {
-      id: "proj-3",
-      name: "api-backend",
-      path: "~/code/api-backend",
-      description: t("Servidor REST, conexões WebSocket, gestão de autenticação e workers assíncronos"),
-      image: "/static/omplabs/omp-vision-cover-image-small.jpg",
-    },
-    {
-      id: "proj-4",
-      name: "ai-memory",
-      path: "~/code/ai-memory",
-      description: t("Mecanismo persistente de memória de longo prazo e continuidade entre sessões"),
-      image: "/static/omplabs/audio-expression-cover-image-small.jpg",
-    },
-  ];
 
   private handleImageUpload(projectId: string, event: Event) {
     const input = event.target as HTMLInputElement;
@@ -111,7 +80,8 @@ export class OmpProjectsView extends LitElement {
   }
 
   override render() {
-    const baseList = this.projects.length > 0 ? this.projects : this.defaultProjects;
+    // 只用真实项目数据；未注册项目时保持空态，避免展示 ~/code/* 占位卡片
+    const baseList = this.projects;
     const list = baseList.filter((p) => !this.deletedProjectIds.has(p.id));
 
     return html`

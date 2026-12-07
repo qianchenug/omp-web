@@ -67,7 +67,7 @@ export class OmpChatView extends LitElement {
   @property({ type: Boolean }) isStreaming = false;
   @property({ type: Boolean }) isFirstPrompt = false;
   @property({ attribute: false }) projects: ComposerProject[] = [];
-  @property({ type: String }) selectedProjectId = "proj-1";
+  @property({ type: String }) selectedProjectId = "";
   @property({ type: String }) selectedModel = "Default";
   @property({ type: String }) selectedProvider = "";
   @property({ attribute: false }) roleModels: Record<string, SessionModel> = {};

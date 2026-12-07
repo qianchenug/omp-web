@@ -1708,9 +1708,10 @@ export class OmpApp extends LitElement {
 
   private async loadSessionModels(cwd?: string, sessionId?: string) {
     const ws = this.getActiveWorkspace();
-    const effectiveCwd = cwd || ws?.path;
+    // 未选择项目/工作区时回退到 "."，服务端会把 "." 解析为用户主目录，
+    // 因此 Models 页在没有项目上下文时也能列出模型注册表。
+    const effectiveCwd = cwd || ws?.path || ".";
     const targetSessionId = sessionId || this.selectedSessionId;
-    if (!effectiveCwd) return;
 
     try {
       const sessionRef = { id: targetSessionId || "", cwd: effectiveCwd };
