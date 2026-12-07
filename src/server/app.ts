@@ -371,6 +371,8 @@ export async function buildApp(deps: AppDependencies = {}): Promise<BuiltApp> {
     const indexHtmlPath = join(clientDist, "index.html");
 
     const serveUi = (c: import("hono").Context, preferNew = true) => {
+      // HTML 引用带哈希的资源文件名，必须每次校验，否则升级后浏览器仍跑旧 bundle
+      c.header("Cache-Control", "no-cache, must-revalidate");
       const url = new URL(c.req.url);
       const uiParam = url.searchParams.get("ui");
       const cookieHeader = c.req.header("cookie") || "";
